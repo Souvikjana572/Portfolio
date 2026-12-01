@@ -1,10 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { animate } from "animejs";
 import { FaMapMarkerAlt, FaExternalLinkAlt, FaAward, FaBuilding } from "react-icons/fa";
-import ParticleBackground from "../components/Particlesbackground";
 import { CoconutCard, CoconutButton } from "../components/ui/CoconutUI";
-import PixelCanvas from "../components/ui/PixelCanvas";
 import amazonCert from "../assets/Amazon.pdf";
 import amazon_logo from "../assets/amazon_logo1.png";
 import solix_logo from "../assets/solix_logo.png";
@@ -21,8 +18,6 @@ const experiences = [
     endDateTime: "2025-12",
     location: "HYD13, Amazon Hyderabad Development Center",
     type: "Internship",
-    badgeColor: "border-amber-500/40 bg-amber-500/10 text-amber-300",
-    accentHex: "#f59e0b",
     certificate: amazonCert,
     description:
       "Engineered an end-to-end service migration to onboard core logistics services to new geographic regions. Updated deployment configurations, orchestrated controlled canary traffic shifting, and validated 100% regional stability.",
@@ -37,7 +32,7 @@ const experiences = [
       "TypeScript",
       "AppConfig",
       "Distributed Systems",
-      "CI/CD Pipelines",
+      "CI/CD",
       "CloudWatch",
     ],
   },
@@ -51,14 +46,12 @@ const experiences = [
     endDateTime: "2026-07",
     location: "Remote",
     type: "Freelance",
-    badgeColor: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",
-    accentHex: "#06b6d4",
     description:
-      "Spearheaded development of an AI-powered health tracking application with biometric vitals telemetry, intelligent insight generation, and integrated Gemini AI chatbot.",
+      "Spearheaded development of an AI-powered health tracking application with biometric vitals telemetry, trend insights, and integrated Gemini AI chatbot.",
     highlights: [
-      "Implemented responsive cross-platform client architecture using Flutter & Dart",
-      "Integrated Gemini API for custom personalized medical insights and health recommendations",
-      "Engineered real-time data sync with Firebase Cloud Firestore for rapid sub-second access",
+      "Implemented cross-platform client architecture using Flutter & Dart",
+      "Integrated Gemini API for personalized health recommendations",
+      "Engineered real-time data sync with Firebase Cloud Firestore",
     ],
     technologies: ["Flutter", "Dart", "Firebase", "Gemini API", "Cloud Firestore", "Auth"],
   },
@@ -71,14 +64,12 @@ const experiences = [
     endLabel: "Present",
     location: "HYD13, Amazon Hyderabad Development Center",
     type: "Full Time",
-    badgeColor: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
-    accentHex: "#10b981",
     description:
       "Designing and operating high-throughput backend services and resilient distributed architectures powering carrier logistics and millions of daily shipment workflows.",
     highlights: [
       "Developing services handling hundreds of logistics carriers and millions of requests/day",
-      "Designing highly maintainable distributed architecture and reusable service patterns",
-      "Enhancing fault tolerance, automated alarms, and end-to-end regression validation pipelines",
+      "Designing maintainable distributed architecture and reusable service patterns",
+      "Enhancing fault tolerance, automated alarms, and regression validation pipelines",
     ],
     technologies: [
       "TypeScript",
@@ -95,15 +86,15 @@ const experiences = [
 const cardVariants = {
   hidden: (isLeft) => ({
     opacity: 0,
-    x: isLeft ? -45 : 45,
-    y: 20,
+    x: isLeft ? -30 : 30,
+    y: 16,
   }),
   visible: {
     opacity: 1,
     x: 0,
     y: 0,
     transition: {
-      duration: 0.65,
+      duration: 0.55,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -132,9 +123,9 @@ function TimelineDateMarker({ label, dateTime, position, isLeft, isMobile }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: position === "top" ? -8 : 8 }}
+      initial={{ opacity: 0, y: position === "top" ? -6 : 6 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: 0.3 }}
       viewport={{ once: true, amount: 0.55 }}
       className={`absolute left-4 z-30 -translate-x-1/2 md:left-1/2 ${
         position === "top" ? "top-0" : "bottom-0"
@@ -142,7 +133,7 @@ function TimelineDateMarker({ label, dateTime, position, isLeft, isMobile }) {
     >
       <time
         dateTime={dateTime}
-        className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-cyan-400/30 bg-slate-950/90 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.25)] backdrop-blur ${labelPosition}`}
+        className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/10 bg-zinc-950 px-3 py-1 text-[11px] font-mono text-zinc-300 ${labelPosition}`}
       >
         {label}
       </time>
@@ -159,7 +150,7 @@ function TimelineItem({ experience, index, isMobile }) {
       : "md:ml-[calc(50%+2.5rem)] md:pl-4";
 
   return (
-    <div className="relative min-h-[340px] md:min-h-[380px]">
+    <div className="relative min-h-[340px] md:min-h-[370px]">
       <TimelineDateMarker
         label={experience.startLabel}
         dateTime={experience.startDateTime}
@@ -175,13 +166,12 @@ function TimelineItem({ experience, index, isMobile }) {
         isMobile={isMobile}
       />
 
-      {/* Glowing Orb Node on Timeline */}
       <motion.div
         initial={{ scale: 0 }}
         whileInView={{ scale: 1 }}
-        transition={{ duration: 0.4, delay: 0.1 }}
+        transition={{ duration: 0.35, delay: 0.08 }}
         viewport={{ once: true }}
-        className="exp-timeline-orb absolute left-4 top-10 z-20 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-slate-950 bg-cyan-400 shadow-[0_0_20px_#22d3ee] md:left-1/2"
+        className="absolute left-4 top-10 z-20 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-zinc-950 bg-sky-400 md:left-1/2"
       />
 
       <motion.article
@@ -192,47 +182,32 @@ function TimelineItem({ experience, index, isMobile }) {
         viewport={{ once: true, amount: 0.25 }}
         className={`relative ${alignment}`}
       >
-        <CoconutCard
-          spotlightColor={`${experience.accentHex}24`}
-          borderGlow={`${experience.accentHex}55`}
-          className="rounded-2xl p-6 sm:p-7"
-        >
-          <PixelCanvas
-            colors={[experience.accentHex, "#38bdf8", "#a855f7"]}
-            gap={9}
-            speed={28}
-            className="opacity-35"
-          />
-
-          {/* Header Row */}
-          <div className="relative z-10 mb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <CoconutCard className="p-6 sm:p-7">
+          <div className="mb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span
-                  className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-mono font-semibold uppercase tracking-wider ${experience.badgeColor}`}
-                >
+                <span className="inline-flex rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-mono text-zinc-300">
                   {experience.type}
                 </span>
-                <span className="text-xs text-slate-400 font-mono flex items-center gap-1">
-                  <FaBuilding className="text-cyan-400 text-[10px]" />
+                <span className="text-xs text-zinc-400 font-mono flex items-center gap-1">
+                  <FaBuilding className="text-zinc-500 text-[10px]" />
                   {experience.company}
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-200 transition-colors">
+              <h3 className="text-xl font-bold text-white font-display">
                 {experience.role}
               </h3>
 
               {experience.location && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-400">
-                  <FaMapMarkerAlt className="text-cyan-400" />
+                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-zinc-400">
+                  <FaMapMarkerAlt className="text-zinc-500" />
                   <span>{experience.location}</span>
                 </p>
               )}
             </div>
 
-            {/* Company Logo Badge */}
-            <div className="h-10 sm:h-12 w-24 shrink-0 flex items-center justify-center p-1.5 rounded-xl bg-slate-950/75 border border-white/10">
+            <div className="h-10 sm:h-11 w-22 shrink-0 flex items-center justify-center p-1.5 rounded-xl bg-zinc-950 border border-white/[0.08]">
               <img
                 src={
                   experience.company === "Amazon"
@@ -247,45 +222,42 @@ function TimelineItem({ experience, index, isMobile }) {
             </div>
           </div>
 
-          <p className="relative z-10 text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
             {experience.description}
           </p>
 
-          {/* Key Achievements */}
-          <div className="relative z-10 mt-4 space-y-2">
+          <div className="mt-4 space-y-2">
             {experience.highlights.map((highlight, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
+              <div key={idx} className="flex items-start gap-2.5 text-xs text-zinc-300">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
                 <p className="leading-snug">{highlight}</p>
               </div>
             ))}
           </div>
 
-          {/* Tech Stack Chips */}
-          <div className="relative z-10 mt-5 flex flex-wrap gap-1.5">
+          <div className="mt-5 flex flex-wrap gap-1.5">
             {experience.technologies.map((tech) => (
               <span
                 key={tech}
-                className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-mono text-cyan-200"
+                className="rounded-md border border-white/[0.07] bg-zinc-950/80 px-2.5 py-1 text-[11px] font-mono text-zinc-300"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          {/* Certificate Link if applicable */}
           {experience.certificate && (
-            <div className="relative z-10 mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div className="mt-5 pt-4 border-t border-white/[0.08]">
               <CoconutButton
                 href={experience.certificate}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="subtle"
-                className="rounded-xl px-4 py-2 text-xs text-cyan-200 border-cyan-500/40"
+                className="rounded-xl px-4 py-2 text-xs"
                 cursorText="Verify"
               >
-                <FaAward className="text-amber-400 text-sm" />
-                <span>View Amazon Recommendation / Certificate</span>
+                <FaAward className="text-amber-400 text-xs" />
+                <span>Amazon Recommendation Letter</span>
                 <FaExternalLinkAlt className="text-[10px]" />
               </CoconutButton>
             </div>
@@ -309,80 +281,40 @@ const Experience = () => {
     restDelta: 0.001,
   });
 
-  // Anime.js subtle beacon pulse on timeline orbs
-  useEffect(() => {
-    if (!timelineRef.current) return;
-    const orbs = timelineRef.current.querySelectorAll(".exp-timeline-orb");
-    if (!orbs.length) return;
-    const anim = animate(orbs, {
-      boxShadow: [
-        "0 0 12px rgba(34, 211, 238, 0.5)",
-        "0 0 28px rgba(168, 85, 247, 0.9)",
-        "0 0 12px rgba(34, 211, 238, 0.5)",
-      ],
-      duration: 2200,
-      loop: true,
-      ease: "inOutSine",
-    });
-    return () => anim.revert();
-  }, []);
-
   return (
     <section
       id="experience"
-      className="relative overflow-hidden bg-[#05070f] py-24 text-white"
+      className="relative z-10 overflow-hidden bg-transparent py-24 text-zinc-100 border-t border-white/[0.06]"
       aria-label="Professional experience"
     >
-      <ParticleBackground />
-
-      {/* Cyber Grid */}
-      <div className="absolute inset-0 cyber-grid opacity-25 pointer-events-none" />
-
-      {/* Background orbs */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[-10rem] top-24 h-96 w-96 rounded-full bg-blue-500/15 blur-[140px]" />
-        <div className="absolute bottom-20 right-[-10rem] h-96 w-96 rounded-full bg-purple-500/15 blur-[140px]" />
-      </div>
-
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
-            Career Journey
-          </div>
+        <div className="mb-14 max-w-2xl">
+          <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-1.5">
+            Career
+          </span>
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
-          >
-            Engineering{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-purple-300 to-cyan-300 bg-clip-text text-transparent">
-              Experience
-            </span>
-          </motion.h2>
-          <motion.p
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed"
+            className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-display"
           >
-            Real-world systems engineering, multi-region cloud service migrations, and distributed architectures.
-          </motion.p>
+            Engineering Experience
+          </motion.h2>
+          <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
+            Production backend systems, multi-region cloud migrations, and full-stack product delivery.
+          </p>
         </div>
 
         <div ref={timelineRef} className="relative">
-          {/* Base timeline rail */}
-          <div className="absolute bottom-0 left-4 top-0 w-0.5 -translate-x-1/2 bg-slate-800 md:left-1/2" />
+          <div className="absolute bottom-0 left-4 top-0 w-px -translate-x-1/2 bg-zinc-800 md:left-1/2" />
 
-          {/* Active glowing laser timeline */}
           <motion.div
             style={{ scaleY: lineScale }}
-            className="absolute bottom-0 left-4 top-0 w-0.5 origin-top -translate-x-1/2 bg-gradient-to-b from-cyan-400 via-blue-500 to-purple-500 shadow-[0_0_12px_#22d3ee] md:left-1/2"
+            className="absolute bottom-0 left-4 top-0 w-px origin-top -translate-x-1/2 bg-sky-400 md:left-1/2"
           />
 
-          <div className="space-y-24 md:space-y-28">
+          <div className="space-y-20 md:space-y-24">
             {experiences.map((experience, index) => (
               <TimelineItem
                 key={`${experience.company}-${experience.role}-${experience.duration}`}

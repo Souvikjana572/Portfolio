@@ -2,6 +2,7 @@ import { useState } from "react";
 import IntroAnimation from "./components/IntroAnimation";
 import Navbar from "./components/Navbar";
 import CustomCursor from "./components/Customcursor";
+import ParticleBackground from "./components/Particlesbackground";
 import Home from "./sections/Home";
 import About from "./sections/About";
 import Skills from "./sections/Skills";
@@ -15,16 +16,14 @@ export default function App() {
   const [introDone, setIntroDone] = useState(false);
 
   return (
-    <div className="relative bg-[#05070f] text-slate-100 min-h-screen selection:bg-purple-500/30 selection:text-white">
+    <div className="relative bg-[#09090b] text-zinc-100 min-h-screen selection:bg-sky-400/25 selection:text-white">
+      <ParticleBackground fixed />
       <CustomCursor />
       <Navbar />
 
-      {/* Intro always on top until it finishes */}
       {!introDone && <IntroAnimation onFinish={() => setIntroDone(true)} />}
 
-      {/* Homepage */}
       <Home introDone={introDone} />
-
       <About />
       <Skills />
       <Projects />

@@ -15,40 +15,23 @@ export default function IntroAnimation({ onFinish }) {
     "Bonjour",
     "Ciao",
     "Olá",
-    "Здравствуйте",
-    "Merhaba",
-    "Γειά",
-    "Hej",
     "Hallo",
     "Salam",
   ];
 
   const [index, setIndex] = useState(0);
   const [exiting, setExiting] = useState(false);
-  const ringRef = useRef(null);
   const tilesRef = useRef(null);
-
-  useEffect(() => {
-    if (ringRef.current) {
-      animate(ringRef.current, {
-        rotate: [0, 360],
-        scale: [0.85, 1.08, 1],
-        duration: 2400,
-        ease: "inOutSine",
-        loop: true,
-      });
-    }
-  }, []);
 
   useEffect(() => {
     if (exiting) return;
 
     if (index < greetings.length - 1) {
-      const t = setTimeout(() => setIndex((i) => i + 1), 155);
+      const t = setTimeout(() => setIndex((i) => i + 1), 135);
       return () => clearTimeout(t);
     }
 
-    const t = setTimeout(() => setExiting(true), 260);
+    const t = setTimeout(() => setExiting(true), 200);
     return () => clearTimeout(t);
   }, [index, exiting, greetings.length]);
 
@@ -60,23 +43,18 @@ export default function IntroAnimation({ onFinish }) {
       animate(tiles, {
         scale: [1, 0],
         opacity: [1, 0],
-        delay: stagger(32, { grid: [GRID_COLS, GRID_ROWS], from: "center" }),
-        duration: 580,
+        delay: stagger(28, { grid: [GRID_COLS, GRID_ROWS], from: "center" }),
+        duration: 520,
         ease: "outExpo",
       });
     }
 
-    const t = setTimeout(() => onFinish?.(), 900);
+    const t = setTimeout(() => onFinish?.(), 720);
     return () => clearTimeout(t);
   }, [exiting, onFinish]);
 
   return (
-    <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center text-white overflow-hidden pointer-events-none transition-opacity duration-300 ${
-        exiting ? "opacity-95" : "opacity-100"
-      }`}
-    >
-      {/* Anime.js staggered pixel-tile curtain */}
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center text-white overflow-hidden pointer-events-none">
       <div
         ref={tilesRef}
         className="absolute inset-0 grid"
@@ -88,31 +66,20 @@ export default function IntroAnimation({ onFinish }) {
         {Array.from({ length: TOTAL_TILES }).map((_, i) => (
           <div
             key={i}
-            className="intro-pixel-tile bg-[#04060d] border border-cyan-500/5"
+            className="intro-pixel-tile bg-[#09090b] border border-white/[0.02]"
           />
         ))}
       </div>
 
-      {/* Anime.js orbital ring */}
-      <div
-        ref={ringRef}
-        className={`relative z-20 flex items-center justify-center w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-cyan-400/20 shadow-[0_0_80px_rgba(6,182,212,0.18)] transition-all duration-500 ${
-          exiting ? "scale-125 opacity-0" : "scale-100 opacity-100"
-        }`}
-      >
-        <div className="absolute inset-3 rounded-full border border-dashed border-purple-400/25" />
-      </div>
-
-      {/* Greeting Word */}
       <AnimatePresence mode="wait">
         {!exiting && (
           <motion.h1
             key={index}
-            className="text-5xl md:text-7xl lg:text-8xl font-extrabold absolute z-30 bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent tracking-tight"
-            initial={{ opacity: 0, y: 18, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -18, scale: 1.05 }}
-            transition={{ duration: 0.11 }}
+            className="text-5xl md:text-7xl font-bold absolute z-30 text-zinc-100 tracking-tight font-display"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.1 }}
           >
             {greetings[index]}
           </motion.h1>

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-export default function ParticleBackground() {
+export default function ParticleBackground({ fixed = false }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -154,22 +154,25 @@ export default function ParticleBackground() {
     }
 
     // Canvas Resize Observer
-    const parentContainer = canvas.parentElement || document.body;
+    const parentContainer = fixed ? document.documentElement : (canvas.parentElement || document.body);
 
     const handleResize = () => {
-      width = parentContainer.clientWidth || window.innerWidth;
-      height = parentContainer.clientHeight || window.innerHeight;
+      width = fixed ? window.innerWidth : (parentContainer.clientWidth || window.innerWidth);
+      height = fixed ? window.innerHeight : (parentContainer.clientHeight || window.innerHeight);
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       initParticles();
     };
 
     const resizeObserver = new ResizeObserver(() => handleResize());
-    resizeObserver.observe(parentContainer);
+    resizeObserver.observe(fixed ? canvas : parentContainer);
+    if (fixed) {
+      window.addEventListener("resize", handleResize, { passive: true });
+    }
     handleResize();
 
     // Mouse / Touch Event Listeners
@@ -218,17 +221,22 @@ export default function ParticleBackground() {
     return () => {
       cancelAnimationFrame(animationFrameId);
       resizeObserver.disconnect();
+      if (fixed) {
+        window.removeEventListener("resize", handleResize);
+      }
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("touchend", handleMouseLeave);
     };
-  }, []);
+  }, [fixed]);
 
   return (
     <canvas
       ref={canvasRef}
-      className="absolute top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden"
+      className={`${
+        fixed ? "fixed inset-0" : "absolute top-0 left-0"
+      } w-full h-full pointer-events-none z-0 overflow-hidden`}
     />
   );
 }

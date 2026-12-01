@@ -14,15 +14,17 @@ import { CoconutButton } from "./CoconutUI";
 import { playUiSound } from "../../utils/sound";
 
 /**
- * React Bits-inspired Interactive 3D Photo & Project Gallery.
- * Supports drag/swipe, keyboard/arrow spin, and 3D depth-layered perspective cards.
+ * Interactive 3D perspective project gallery supporting drag, arrows, and tilt + pixel hover.
  */
 export default function Gallery3D({ projects }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const dragStartX = useRef(null);
 
   const total = projects.length;
-  const activeProject = projects[activeIndex] || projects[0];
+  const safeIndex = total > 0 ? activeIndex % total : 0;
+  const activeProject = projects[safeIndex] || projects[0];
+
+  if (!activeProject) return null;
 
   const goTo = (nextIdx) => {
     playUiSound("tab");
@@ -38,32 +40,31 @@ export default function Gallery3D({ projects }) {
     if (dragStartX.current === null) return;
     const diff = e.clientX - dragStartX.current;
     if (Math.abs(diff) > 45) {
-      goTo(diff < 0 ? activeIndex + 1 : activeIndex - 1);
+      goTo(diff < 0 ? safeIndex + 1 : safeIndex - 1);
     }
     dragStartX.current = null;
   };
 
   const getOffset = (idx) => {
-    let diff = idx - activeIndex;
+    let diff = idx - safeIndex;
     if (diff > total / 2) diff -= total;
     if (diff < -total / 2) diff += total;
     return diff;
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 pb-20">
+    <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 pb-20">
       {/* 3D Perspective Stage */}
       <div
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        className="relative h-[380px] sm:h-[440px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing overflow-hidden"
+        className="relative h-[370px] sm:h-[420px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing overflow-hidden"
         style={{ perspective: "1400px" }}
       >
-        {/* Dynamic backdrop aura */}
         <div
-          className="pointer-events-none absolute inset-0 transition-all duration-700 opacity-30"
+          className="pointer-events-none absolute inset-0 transition-all duration-700 opacity-15"
           style={{
-            background: `radial-gradient(circle at 50% 50%, ${activeProject.color}55 0%, transparent 65%)`,
+            background: `radial-gradient(circle at 50% 50%, ${activeProject.color}55 0%, transparent 62%)`,
           }}
         />
 
@@ -72,11 +73,11 @@ export default function Gallery3D({ projects }) {
           const isCenter = offset === 0;
           const absOffset = Math.abs(offset);
 
-          const translateX = offset * 270;
+          const translateX = offset * 260;
           const translateZ = -absOffset * 180;
-          const rotateY = offset * -26;
-          const scale = isCenter ? 1 : Math.max(0.68, 1 - absOffset * 0.16);
-          const opacity = absOffset > 2 ? 0 : isCenter ? 1 : 0.52;
+          const rotateY = offset * -24;
+          const scale = isCenter ? 1 : Math.max(0.7, 1 - absOffset * 0.16);
+          const opacity = absOffset > 2 ? 0 : isCenter ? 1 : 0.45;
 
           return (
             <motion.div
@@ -98,55 +99,51 @@ export default function Gallery3D({ projects }) {
                 zIndex: 30 - absOffset,
                 transformStyle: "preserve-3d",
               }}
-              className={`absolute w-[280px] sm:w-[440px] md:w-[500px] ${
+              className={`absolute w-[275px] sm:w-[430px] md:w-[480px] ${
                 isCenter ? "pointer-events-auto" : "cursor-pointer"
               }`}
             >
               <TiltedCard
-                maxTilt={isCenter ? 10 : 0}
+                maxTilt={isCenter ? 9 : 0}
                 scale={isCenter ? 1.02 : 1}
-                glareColor={`${project.color}38`}
-                className="rounded-3xl overflow-hidden border border-white/15 bg-slate-950/90 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
+                glareColor="rgba(255, 255, 255, 0.16)"
+                className="rounded-2xl overflow-hidden border border-white/[0.12] bg-zinc-950 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)]"
               >
                 <PixelCanvas
-                  colors={[project.color, "#38bdf8", "#a855f7", "#ffffff"]}
+                  colors={[project.color, "#e4e4e7", "#71717a"]}
                   gap={8}
-                  speed={34}
+                  speed={30}
+                  className="opacity-35"
                 />
 
-                {/* Project Visual */}
-                <div className="relative h-56 sm:h-72 w-full bg-gradient-to-b from-slate-900/90 to-black/70 flex items-center justify-center p-5 overflow-hidden">
+                <div className="relative h-52 sm:h-68 w-full bg-zinc-900/70 flex items-center justify-center p-5 overflow-hidden">
                   <img
                     src={project.image}
                     alt={project.title}
                     draggable={false}
-                    className="max-h-full max-w-full object-contain drop-shadow-[0_18px_35px_rgba(0,0,0,0.8)] transition-transform duration-500"
+                    className="max-h-full max-w-full object-contain drop-shadow-xl"
                   />
 
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-mono text-cyan-300 backdrop-blur-md">
+                  <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-zinc-950/85 border border-white/10 text-[10px] font-mono text-zinc-300">
                     {project.status}
                   </div>
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-white/10 text-[10px] font-mono text-slate-300">
+                  <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-zinc-950/75 border border-white/10 text-[10px] font-mono text-zinc-400">
                     0{idx + 1} / 0{total}
                   </div>
                 </div>
 
-                {/* Caption strip */}
-                <div className="relative z-10 px-5 py-4 border-t border-white/10 bg-slate-950/90 flex items-center justify-between gap-3">
+                <div className="relative z-10 px-5 py-3.5 border-t border-white/[0.08] bg-zinc-950 flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <h4 className="text-sm sm:text-base font-bold text-white truncate">
+                    <h4 className="text-sm sm:text-base font-semibold text-white truncate">
                       {project.title}
                     </h4>
-                    <p className="text-[11px] text-cyan-300/90 truncate">
+                    <p className="text-[11px] text-zinc-400 truncate">
                       {project.tagline}
                     </p>
                   </div>
                   <span
-                    className="h-3 w-3 rounded-full shrink-0 shadow-lg"
-                    style={{
-                      backgroundColor: project.color,
-                      boxShadow: `0 0 12px ${project.color}`,
-                    }}
+                    className="h-2 w-2 rounded-full shrink-0"
+                    style={{ backgroundColor: project.color }}
                   />
                 </div>
               </TiltedCard>
@@ -154,69 +151,69 @@ export default function Gallery3D({ projects }) {
           );
         })}
 
-        {/* Left / Right Navigation Arrows */}
-        <button
-          onClick={() => goTo(activeIndex - 1)}
-          aria-label="Previous project"
-          className="absolute left-2 sm:left-6 z-40 p-3 rounded-full bg-slate-950/85 border border-white/15 text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-all backdrop-blur-xl shadow-xl cursor-pointer"
-        >
-          <FaChevronLeft />
-        </button>
-        <button
-          onClick={() => goTo(activeIndex + 1)}
-          aria-label="Next project"
-          className="absolute right-2 sm:right-6 z-40 p-3 rounded-full bg-slate-950/85 border border-white/15 text-white hover:border-cyan-400/60 hover:text-cyan-300 transition-all backdrop-blur-xl shadow-xl cursor-pointer"
-        >
-          <FaChevronRight />
-        </button>
+        {total > 1 && (
+          <>
+            <button
+              onClick={() => goTo(safeIndex - 1)}
+              aria-label="Previous project"
+              className="absolute left-1 sm:left-4 z-40 p-2.5 rounded-full bg-zinc-950/90 border border-white/15 text-zinc-200 hover:border-white/35 hover:text-white transition-colors backdrop-blur-md cursor-pointer"
+            >
+              <FaChevronLeft className="text-xs" />
+            </button>
+            <button
+              onClick={() => goTo(safeIndex + 1)}
+              aria-label="Next project"
+              className="absolute right-1 sm:right-4 z-40 p-2.5 rounded-full bg-zinc-950/90 border border-white/15 text-zinc-200 hover:border-white/35 hover:text-white transition-colors backdrop-blur-md cursor-pointer"
+            >
+              <FaChevronRight className="text-xs" />
+            </button>
+          </>
+        )}
       </div>
 
       {/* Pagination Dots */}
-      <div className="flex items-center justify-center gap-2 mt-2 mb-8">
-        {projects.map((p, idx) => (
-          <button
-            key={p.id}
-            onClick={() => goTo(idx)}
-            aria-label={`Select ${p.title}`}
-            className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-              idx === activeIndex
-                ? "w-8 bg-gradient-to-r from-cyan-400 to-purple-500"
-                : "w-2 bg-white/20 hover:bg-white/40"
-            }`}
-          />
-        ))}
-      </div>
+      {total > 1 && (
+        <div className="flex items-center justify-center gap-2 mt-1 mb-7">
+          {projects.map((p, idx) => (
+            <button
+              key={p.id}
+              onClick={() => goTo(idx)}
+              aria-label={`Select ${p.title}`}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                idx === safeIndex ? "w-7 bg-zinc-100" : "w-1.5 bg-zinc-700 hover:bg-zinc-500"
+              }`}
+            />
+          ))}
+        </div>
+      )}
 
-      {/* Active Project Details Panel (Watermelon UI smooth bento footer) */}
+      {/* Active Project Details Panel */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeProject.id}
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.35 }}
-          className="rounded-3xl bg-slate-900/70 border border-white/10 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.3 }}
+          className="rounded-2xl bg-zinc-900/55 border border-white/[0.08] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
         >
           <div className="lg:col-span-7 space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 border border-cyan-400/30 text-cyan-300">
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/[0.05] border border-white/10 text-zinc-300">
                 {activeProject.status}
               </span>
-              <span className="text-xs font-mono text-slate-400">
-                Drag card or use arrows to rotate 3D gallery
-              </span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white font-display">
               {activeProject.title}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
               {activeProject.description}
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {activeProject.techList.map((t) => (
                 <span
                   key={t}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 border border-white/10 text-slate-300"
+                  className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-zinc-950/80 border border-white/[0.07] text-zinc-300"
                 >
                   {t}
                 </span>
@@ -224,12 +221,12 @@ export default function Gallery3D({ projects }) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4 bg-black/35 border border-white/10 rounded-2xl p-5">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4 bg-zinc-950/70 border border-white/[0.07] rounded-xl p-5">
             <ul className="space-y-2">
               {activeProject.highlights.map((h, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-2 text-xs text-slate-300"
+                  className="flex items-start gap-2 text-xs text-zinc-300"
                 >
                   <FaCheck className="text-emerald-400 mt-0.5 shrink-0 text-[10px]" />
                   <span>{h}</span>
@@ -237,13 +234,13 @@ export default function Gallery3D({ projects }) {
               ))}
             </ul>
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-2.5 pt-2">
               {activeProject.playStore && (
                 <CoconutButton
                   href={activeProject.playStore}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="cyan"
+                  variant="primary"
                   className="px-4 py-2 text-xs"
                   cursorText="Store"
                 >
@@ -255,7 +252,7 @@ export default function Gallery3D({ projects }) {
                   href={activeProject.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="emerald"
+                  variant="primary"
                   className="px-4 py-2 text-xs"
                   cursorText="Live"
                 >
@@ -271,7 +268,7 @@ export default function Gallery3D({ projects }) {
                   className="px-4 py-2 text-xs"
                   cursorText="Code"
                 >
-                  <FaGithub /> GitHub Source
+                  <FaGithub /> Source
                 </CoconutButton>
               )}
             </div>

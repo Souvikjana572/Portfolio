@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import ParticleBackground from "../components/Particlesbackground";
 import TiltedCard from "../components/ui/TiltedCard";
 import { CoconutCard, CoconutButton } from "../components/ui/CoconutUI";
 import Astra from "../assets/Astra.png";
@@ -85,82 +84,56 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="w-full min-h-screen relative bg-[#05070f] overflow-hidden text-white py-24 px-5 sm:px-8 md:px-16 flex items-center justify-center"
+      className="w-full relative z-10 bg-transparent text-zinc-100 py-24 px-5 sm:px-8 border-t border-white/[0.06]"
     >
-      <ParticleBackground />
-
-      {/* Cyber Grid */}
-      <div className="absolute inset-0 cyber-grid opacity-25 pointer-events-none" />
-
-      {/* Ambient background glow */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <motion.div
-          className="absolute top-10 left-10 w-[500px] h-[500px] bg-blue-600/15 rounded-full blur-[140px]"
-          animate={{ y: [0, 40, 0], x: [0, 20, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-purple-600/15 rounded-full blur-[140px]"
-          animate={{ y: [0, -40, 0], x: [0, -20, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </div>
-
-      <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Left Column: Tilted Astra Mascot & Direct Reach Out info */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
+          initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left"
         >
-          {/* Floating 3D Tilted Mascot */}
-          <TiltedCard maxTilt={14} scale={1.03} className="relative mb-6 rounded-3xl">
-            <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-cyan-500 to-purple-600 blur-2xl opacity-30 animate-pulse" />
+          <TiltedCard maxTilt={10} scale={1.02} glareColor="rgba(255,255,255,0.1)" className="mb-6 rounded-2xl">
             <motion.img
               src={Astra}
               alt="Astra Astronaut Mascot"
-              className="relative w-56 sm:w-72 lg:w-80 rounded-2xl drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)] object-contain"
-              animate={{ y: [0, -12, 0] }}
+              className="w-48 sm:w-64 rounded-2xl drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)] object-contain"
+              animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             />
           </TiltedCard>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono uppercase tracking-wider mb-2">
-            Let&apos;s Connect
-          </div>
+          <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-1.5">
+            Contact
+          </span>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Have a project or{" "}
-            <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
-              opportunity?
-            </span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-white">
+            Get in touch
           </h2>
 
-          <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Whether you&apos;re looking to collaborate, hire for software engineering roles, or discuss system design, my inbox is always open.
+          <p className="mt-3 text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Open to collaborating on engineering projects, discussing distributed systems, or connecting directly.
           </p>
 
-          {/* Quick Copy Email Box */}
-          <div className="mt-6 p-3 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-xl flex items-center justify-between gap-3 w-full max-w-md">
+          <div className="mt-6 p-3 rounded-xl bg-zinc-900/70 border border-white/[0.08] flex items-center justify-between gap-3 w-full max-w-md">
             <div className="flex items-center gap-3 overflow-hidden">
-              <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
-                <FaEnvelope className="text-sm" />
+              <div className="w-8 h-8 rounded-lg bg-zinc-950 border border-white/10 text-zinc-400 flex items-center justify-center shrink-0">
+                <FaEnvelope className="text-xs" />
               </div>
-              <span className="text-xs sm:text-sm font-mono text-slate-200 truncate">
+              <span className="text-xs sm:text-sm font-mono text-zinc-200 truncate">
                 {emailAddress}
               </span>
             </div>
             <button
               onClick={handleCopyEmail}
-              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-xs font-medium text-zinc-200 transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
               title="Copy to clipboard"
             >
               {copied ? (
                 <>
                   <FaCheck className="text-emerald-400 text-xs" />
-                  <span className="text-emerald-300">Copied!</span>
+                  <span className="text-emerald-300">Copied</span>
                 </>
               ) : (
                 <>
@@ -172,37 +145,36 @@ export default function Contact() {
           </div>
         </motion.div>
 
-        {/* Right Column: CoconutCard Interactive Contact Form */}
         <motion.div
-          initial={{ opacity: 0, x: 40 }}
+          initial={{ opacity: 0, x: 24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="lg:col-span-7"
         >
-          <CoconutCard className="p-6 sm:p-10">
-            <h3 className="text-2xl font-bold text-white mb-2">
-              Send a Message
+          <CoconutCard className="p-6 sm:p-8">
+            <h3 className="text-xl font-semibold text-white mb-1.5">
+              Send a message
             </h3>
-            <p className="text-xs sm:text-sm text-slate-400 mb-6">
-              Fill in your details below and I&apos;ll get back to you as soon as possible.
+            <p className="text-xs sm:text-sm text-zinc-400 mb-6">
+              Drop a note below and I&apos;ll reply shortly.
             </p>
 
             <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col">
-                  <label className="mb-1.5 text-xs font-mono font-medium text-slate-300">
-                    YOUR NAME <span className="text-rose-400">*</span>
+                  <label className="mb-1.5 text-[11px] font-mono text-zinc-400">
+                    NAME <span className="text-rose-400">*</span>
                   </label>
                   <input
                     type="text"
                     name="name"
-                    placeholder="e.g. Alex Smith"
+                    placeholder="Alex Smith"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`px-4 py-3 rounded-xl bg-slate-950/60 border ${
-                      errors.name ? "border-rose-500" : "border-white/10 focus:border-cyan-400/60"
-                    } text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-cyan-400/50 transition-all`}
+                    className={`px-3.5 py-2.5 rounded-xl bg-zinc-950/75 border ${
+                      errors.name ? "border-rose-500" : "border-white/10 focus:border-white/30"
+                    } text-zinc-100 placeholder-zinc-600 text-xs sm:text-sm focus:outline-none transition-colors`}
                   />
                   {errors.name && (
                     <p className="text-rose-400 text-xs mt-1">{errors.name}</p>
@@ -210,8 +182,8 @@ export default function Contact() {
                 </div>
 
                 <div className="flex flex-col">
-                  <label className="mb-1.5 text-xs font-mono font-medium text-slate-300">
-                    EMAIL OR CONTACT <span className="text-rose-400">*</span>
+                  <label className="mb-1.5 text-[11px] font-mono text-zinc-400">
+                    EMAIL <span className="text-rose-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -219,9 +191,9 @@ export default function Contact() {
                     placeholder="alex@company.com"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`px-4 py-3 rounded-xl bg-slate-950/60 border ${
-                      errors.email ? "border-rose-500" : "border-white/10 focus:border-cyan-400/60"
-                    } text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-cyan-400/50 transition-all`}
+                    className={`px-3.5 py-2.5 rounded-xl bg-zinc-950/75 border ${
+                      errors.email ? "border-rose-500" : "border-white/10 focus:border-white/30"
+                    } text-zinc-100 placeholder-zinc-600 text-xs sm:text-sm focus:outline-none transition-colors`}
                   />
                   {errors.email && (
                     <p className="text-rose-400 text-xs mt-1">{errors.email}</p>
@@ -230,44 +202,43 @@ export default function Contact() {
               </div>
 
               <div className="flex flex-col">
-                <label className="mb-1.5 text-xs font-mono font-medium text-slate-300">
+                <label className="mb-1.5 text-[11px] font-mono text-zinc-400">
                   MESSAGE <span className="text-rose-400">*</span>
                 </label>
                 <textarea
                   name="message"
                   rows={4}
-                  placeholder="Hi Souvik, I saw your portfolio and would love to connect about..."
+                  placeholder="Hi Souvik..."
                   value={formData.message}
                   onChange={handleChange}
-                  className={`px-4 py-3 rounded-xl bg-slate-950/60 border ${
-                    errors.message ? "border-rose-500" : "border-white/10 focus:border-cyan-400/60"
-                  } text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-cyan-400/50 transition-all resize-none`}
+                  className={`px-3.5 py-2.5 rounded-xl bg-zinc-950/75 border ${
+                    errors.message ? "border-rose-500" : "border-white/10 focus:border-white/30"
+                  } text-zinc-100 placeholder-zinc-600 text-xs sm:text-sm focus:outline-none transition-colors resize-none`}
                 />
                 {errors.message && (
                   <p className="text-rose-400 text-xs mt-1">{errors.message}</p>
                 )}
               </div>
 
-              {/* Status alerts */}
               {status && (
                 <motion.div
-                  initial={{ opacity: 0, y: -8 }}
+                  initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   className={`p-3 rounded-xl text-xs font-medium ${
                     status === "success"
                       ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
                       : status === "error" || status === "config_error"
                       ? "bg-rose-500/10 border border-rose-500/30 text-rose-300"
-                      : "bg-cyan-500/10 border border-cyan-500/30 text-cyan-300"
+                      : "bg-zinc-800 border border-white/10 text-zinc-300"
                   }`}
                 >
                   {status === "sending"
-                    ? "Transmitting message..."
+                    ? "Sending..."
                     : status === "success"
-                    ? "✓ Message delivered successfully! Thank you for reaching out."
+                    ? "Message sent. Thanks for reaching out."
                     : status === "config_error"
                     ? "Email service configuration pending."
-                    : "Unable to transmit message right now. Please email directly."}
+                    : "Unable to send right now. Please email directly."}
                 </motion.div>
               )}
 
@@ -275,11 +246,11 @@ export default function Contact() {
                 disabled={status === "sending"}
                 type="submit"
                 variant="primary"
-                className="mt-2 rounded-xl py-3.5"
+                className="mt-1 rounded-xl py-3"
                 cursorText="Send"
               >
                 <FaPaperPlane className="text-xs" />
-                <span>{status === "sending" ? "Transmitting..." : "Send Message"}</span>
+                <span>{status === "sending" ? "Sending..." : "Send Message"}</span>
               </CoconutButton>
             </form>
           </CoconutCard>
