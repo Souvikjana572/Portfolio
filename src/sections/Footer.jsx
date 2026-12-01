@@ -9,6 +9,7 @@ import {
   FaArrowUp,
 } from "react-icons/fa6";
 import { playUiSound } from "../utils/sound";
+import DecryptedText from "../components/ui/DecryptedText";
 
 const socials = [
   { Icon: FaGithub, label: "GitHub", href: "https://github.com/Souvikjana572", color: "hover:text-white hover:border-white/40" },
@@ -45,7 +46,7 @@ const Footer = () => {
           onClick={scrollToTop}
           whileHover={{ scale: 1.1, y: -3 }}
           whileTap={{ scale: 0.95 }}
-          className="mb-8 p-3.5 rounded-full bg-slate-900 border border-white/20 text-cyan-300 hover:text-white hover:border-cyan-400 hover:bg-slate-800 transition-all shadow-[0_0_20px_rgba(6,182,212,0.2)]"
+          className="mb-8 p-3.5 rounded-full bg-slate-900 border border-white/20 text-cyan-300 hover:text-white hover:border-cyan-400 hover:bg-slate-800 transition-all shadow-[0_0_20px_rgba(6,182,212,0.2)] cursor-pointer"
           title="Back to Top"
           aria-label="Back to Top"
           data-cursor-text="Top"
@@ -55,7 +56,10 @@ const Footer = () => {
 
         {/* Branding & Name */}
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white select-none">
-          Souvik <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">Jana</span>
+          <DecryptedText text="Souvik " animateOnMount={false} />
+          <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
+            <DecryptedText text="Jana" animateOnMount={false} />
+          </span>
         </h2>
         <p className="mt-2 text-xs sm:text-sm font-mono text-cyan-300 uppercase tracking-widest">
           Software Engineer • Distributed Systems • Full Stack
@@ -103,7 +107,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <p className="mt-6 text-[11px] font-mono text-slate-500">
-          © {new Date().getFullYear()} Souvik Jana. Engineered with React, Tailwind CSS, &amp; Framer Motion.
+          © {new Date().getFullYear()} Souvik Jana. Engineered with React, Three.js, ECharts &amp; Anime.js.
         </p>
       </div>
     </footer>

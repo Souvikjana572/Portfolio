@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
+import { animate } from "animejs";
 import { FaMapMarkerAlt, FaExternalLinkAlt, FaAward, FaBuilding } from "react-icons/fa";
 import ParticleBackground from "../components/Particlesbackground";
+import { CoconutCard, CoconutButton } from "../components/ui/CoconutUI";
+import PixelCanvas from "../components/ui/PixelCanvas";
 import amazonCert from "../assets/Amazon.pdf";
 import amazon_logo from "../assets/amazon_logo1.png";
 import solix_logo from "../assets/solix_logo.png";
 import amazon_logo2 from "../assets/amazon_logo2.png";
-import { playUiSound } from "../utils/sound";
 
 const experiences = [
   {
@@ -20,6 +22,7 @@ const experiences = [
     location: "HYD13, Amazon Hyderabad Development Center",
     type: "Internship",
     badgeColor: "border-amber-500/40 bg-amber-500/10 text-amber-300",
+    accentHex: "#f59e0b",
     certificate: amazonCert,
     description:
       "Engineered an end-to-end service migration to onboard core logistics services to new geographic regions. Updated deployment configurations, orchestrated controlled canary traffic shifting, and validated 100% regional stability.",
@@ -49,6 +52,7 @@ const experiences = [
     location: "Remote",
     type: "Freelance",
     badgeColor: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",
+    accentHex: "#06b6d4",
     description:
       "Spearheaded development of an AI-powered health tracking application with biometric vitals telemetry, intelligent insight generation, and integrated Gemini AI chatbot.",
     highlights: [
@@ -68,6 +72,7 @@ const experiences = [
     location: "HYD13, Amazon Hyderabad Development Center",
     type: "Full Time",
     badgeColor: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
+    accentHex: "#10b981",
     description:
       "Designing and operating high-throughput backend services and resilient distributed architectures powering carrier logistics and millions of daily shipment workflows.",
     highlights: [
@@ -131,8 +136,9 @@ function TimelineDateMarker({ label, dateTime, position, isLeft, isMobile }) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
       viewport={{ once: true, amount: 0.55 }}
-      className={`absolute left-4 z-30 -translate-x-1/2 md:left-1/2 ${position === "top" ? "top-0" : "bottom-0"
-        }`}
+      className={`absolute left-4 z-30 -translate-x-1/2 md:left-1/2 ${
+        position === "top" ? "top-0" : "bottom-0"
+      }`}
     >
       <time
         dateTime={dateTime}
@@ -175,7 +181,7 @@ function TimelineItem({ experience, index, isMobile }) {
         whileInView={{ scale: 1 }}
         transition={{ duration: 0.4, delay: 0.1 }}
         viewport={{ once: true }}
-        className="absolute left-4 top-10 z-20 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-slate-950 bg-cyan-400 shadow-[0_0_20px_#22d3ee] md:left-1/2"
+        className="exp-timeline-orb absolute left-4 top-10 z-20 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-slate-950 bg-cyan-400 shadow-[0_0_20px_#22d3ee] md:left-1/2"
       />
 
       <motion.article
@@ -186,12 +192,20 @@ function TimelineItem({ experience, index, isMobile }) {
         viewport={{ once: true, amount: 0.25 }}
         className={`relative ${alignment}`}
       >
-        <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 p-6 sm:p-7 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/40 hover:bg-slate-900/80">
-          {/* Subtle gradient top edge glow */}
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
+        <CoconutCard
+          spotlightColor={`${experience.accentHex}24`}
+          borderGlow={`${experience.accentHex}55`}
+          className="rounded-2xl p-6 sm:p-7"
+        >
+          <PixelCanvas
+            colors={[experience.accentHex, "#38bdf8", "#a855f7"]}
+            gap={9}
+            speed={28}
+            className="opacity-35"
+          />
 
           {/* Header Row */}
-          <div className="mb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="relative z-10 mb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <span
@@ -218,7 +232,7 @@ function TimelineItem({ experience, index, isMobile }) {
             </div>
 
             {/* Company Logo Badge */}
-            <div className="h-10 sm:h-12 w-24 shrink-0 flex items-center justify-center p-1.5 rounded-xl bg-slate-950/70 border border-white/10">
+            <div className="h-10 sm:h-12 w-24 shrink-0 flex items-center justify-center p-1.5 rounded-xl bg-slate-950/75 border border-white/10">
               <img
                 src={
                   experience.company === "Amazon"
@@ -233,12 +247,12 @@ function TimelineItem({ experience, index, isMobile }) {
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+          <p className="relative z-10 text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
             {experience.description}
           </p>
 
           {/* Key Achievements */}
-          <div className="mt-4 space-y-2">
+          <div className="relative z-10 mt-4 space-y-2">
             {experience.highlights.map((highlight, idx) => (
               <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
@@ -248,7 +262,7 @@ function TimelineItem({ experience, index, isMobile }) {
           </div>
 
           {/* Tech Stack Chips */}
-          <div className="mt-5 flex flex-wrap gap-1.5">
+          <div className="relative z-10 mt-5 flex flex-wrap gap-1.5">
             {experience.technologies.map((tech) => (
               <span
                 key={tech}
@@ -261,24 +275,22 @@ function TimelineItem({ experience, index, isMobile }) {
 
           {/* Certificate Link if applicable */}
           {experience.certificate && (
-            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-              <motion.a
+            <div className="relative z-10 mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+              <CoconutButton
                 href={experience.certificate}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => playUiSound("click")}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:bg-cyan-500/20"
-                data-cursor-text="Verify"
+                variant="subtle"
+                className="rounded-xl px-4 py-2 text-xs text-cyan-200 border-cyan-500/40"
+                cursorText="Verify"
               >
                 <FaAward className="text-amber-400 text-sm" />
                 <span>View Amazon Recommendation / Certificate</span>
                 <FaExternalLinkAlt className="text-[10px]" />
-              </motion.a>
+              </CoconutButton>
             </div>
           )}
-        </div>
+        </CoconutCard>
       </motion.article>
     </div>
   );
@@ -296,6 +308,24 @@ const Experience = () => {
     damping: 28,
     restDelta: 0.001,
   });
+
+  // Anime.js subtle beacon pulse on timeline orbs
+  useEffect(() => {
+    if (!timelineRef.current) return;
+    const orbs = timelineRef.current.querySelectorAll(".exp-timeline-orb");
+    if (!orbs.length) return;
+    const anim = animate(orbs, {
+      boxShadow: [
+        "0 0 12px rgba(34, 211, 238, 0.5)",
+        "0 0 28px rgba(168, 85, 247, 0.9)",
+        "0 0 12px rgba(34, 211, 238, 0.5)",
+      ],
+      duration: 2200,
+      loop: true,
+      ease: "inOutSine",
+    });
+    return () => anim.revert();
+  }, []);
 
   return (
     <section

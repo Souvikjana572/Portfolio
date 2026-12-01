@@ -1,6 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import ParticleBackground from "../components/Particlesbackground";
+import TiltedCard from "../components/ui/TiltedCard";
+import PixelCanvas from "../components/ui/PixelCanvas";
 import { FaGraduationCap, FaAward, FaUniversity, FaSchool } from "react-icons/fa";
 
 const educationData = [
@@ -13,6 +15,7 @@ const educationData = [
     period: "2022 – 2026",
     status: "Graduating 2026",
     color: "from-blue-500/20 to-cyan-500/20",
+    accentHex: "#38bdf8",
     borderColor: "hover:border-cyan-500/50",
     badge: "Undergraduate Degree",
     details: [
@@ -29,6 +32,7 @@ const educationData = [
     period: "2021 – 2022",
     status: "WBCHSE Board",
     color: "from-purple-500/20 to-indigo-500/20",
+    accentHex: "#a855f7",
     borderColor: "hover:border-purple-500/50",
     badge: "Science (PCMB)",
     details: [
@@ -45,6 +49,7 @@ const educationData = [
     period: "2019 – 2020",
     status: "WBBSE Board",
     color: "from-emerald-500/20 to-teal-500/20",
+    accentHex: "#10b981",
     borderColor: "hover:border-emerald-500/50",
     badge: "Secondary Distinction",
     details: [
@@ -105,65 +110,72 @@ export default function Education() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.12 }}
-                whileHover={{ y: -6 }}
-                className={`group relative rounded-3xl p-6 sm:p-7 bg-slate-900/60 border border-white/10 ${item.borderColor} backdrop-blur-2xl transition-all duration-300 flex flex-col justify-between shadow-2xl overflow-hidden`}
               >
-                {/* Background ambient corner glow */}
-                <div
-                  className={`absolute -top-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-br ${item.color} blur-2xl opacity-40 group-hover:opacity-70 transition-opacity pointer-events-none`}
-                />
+                <TiltedCard
+                  maxTilt={11}
+                  scale={1.03}
+                  glareColor={`${item.accentHex}30`}
+                  className={`group relative h-full rounded-3xl p-6 sm:p-7 bg-slate-900/65 border border-white/10 ${item.borderColor} backdrop-blur-2xl transition-colors duration-300 flex flex-col justify-between shadow-2xl overflow-hidden`}
+                >
+                  <PixelCanvas colors={[item.accentHex, "#38bdf8"]} gap={7} speed={30} />
 
-                <div>
-                  {/* Top Badge & Icon */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-center text-cyan-300 text-xl group-hover:scale-110 transition-transform">
-                      <Icon />
+                  {/* Background ambient corner glow */}
+                  <div
+                    className={`absolute -top-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-br ${item.color} blur-2xl opacity-40 group-hover:opacity-75 transition-opacity pointer-events-none`}
+                  />
+
+                  <div className="relative z-10">
+                    {/* Top Badge & Icon */}
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 rounded-2xl bg-black/45 border border-white/10 flex items-center justify-center text-cyan-300 text-xl group-hover:scale-110 transition-transform">
+                        <Icon />
+                      </div>
+                      <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cyan-300">
+                        {item.period}
+                      </span>
                     </div>
-                    <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cyan-300">
-                      {item.period}
+
+                    <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                      {item.badge}
                     </span>
-                  </div>
+                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-200 transition-colors mt-1">
+                      {item.institution}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-cyan-300/90 font-medium mt-1">
+                      {item.degree}
+                    </p>
 
-                  <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-                    {item.badge}
-                  </span>
-                  <h3 className="text-lg font-bold text-white group-hover:text-cyan-200 transition-colors mt-1">
-                    {item.institution}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-cyan-300/90 font-medium mt-1">
-                    {item.degree}
-                  </p>
-
-                  {/* Score Highlight Box */}
-                  <div className="my-5 p-3.5 rounded-2xl bg-black/40 border border-white/5 flex items-center justify-between">
-                    <div>
-                      <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
-                        {item.scoreLabel}
+                    {/* Score Highlight Box */}
+                    <div className="my-5 p-3.5 rounded-2xl bg-black/45 border border-white/10 flex items-center justify-between">
+                      <div>
+                        <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
+                          {item.scoreLabel}
+                        </div>
+                        <div className="text-2xl font-extrabold text-white mt-0.5">
+                          {item.score}
+                        </div>
                       </div>
-                      <div className="text-2xl font-extrabold text-white mt-0.5">
-                        {item.score}
+                      <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">
+                        <FaAward className="text-lg" />
                       </div>
                     </div>
-                    <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">
-                      <FaAward className="text-lg" />
-                    </div>
+
+                    {/* Bullet Points */}
+                    <ul className="space-y-1.5 text-xs text-slate-300">
+                      {item.details.map((d, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0" />
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  {/* Bullet Points */}
-                  <ul className="space-y-1.5 text-xs text-slate-300">
-                    {item.details.map((d, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0" />
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-white/10 text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                  <span>{item.status}</span>
-                  <span className="text-emerald-400">Verified</span>
-                </div>
+                  <div className="relative z-10 mt-5 pt-3 border-t border-white/10 text-[11px] font-mono text-slate-400 flex items-center justify-between">
+                    <span>{item.status}</span>
+                    <span className="text-emerald-400">Verified</span>
+                  </div>
+                </TiltedCard>
               </motion.div>
             );
           })}

@@ -12,7 +12,6 @@ import {
   SiExpress,
   SiCplusplus,
   SiPandas,
-  SiNumpy,
   SiJupyter,
   SiThreedotjs,
   SiIntellijidea,
@@ -29,8 +28,13 @@ import {
 import { DiNodejsSmall } from "react-icons/di";
 import { VscVscode } from "react-icons/vsc";
 import { motion, AnimatePresence, useMotionValue } from "framer-motion";
+import { animate, stagger } from "animejs";
 import { playUiSound } from "../utils/sound";
 import ParticleBackground from "../components/Particlesbackground";
+import TiltedCard from "../components/ui/TiltedCard";
+import PixelCanvas from "../components/ui/PixelCanvas";
+import { CoconutCard } from "../components/ui/CoconutUI";
+import EChartBox from "../components/ui/EChartBox";
 
 const CATEGORIES = [
   { id: "all", label: "All Skills" },
@@ -77,19 +81,21 @@ const SKILLS_DATA = [
   { name: "VS Code", category: "tools", level: "Advanced", icon: VscVscode, color: "#007acc", tag: "Primary IDE" },
   { name: "IntelliJ", category: "tools", level: "Proficient", icon: SiIntellijidea, color: "#fe315d", tag: "Java Enterprise" },
   { name: "Three.js", category: "tools", level: "Creative", icon: SiThreedotjs, color: "#ffffff", tag: "WebGL 3D Visuals" },
-  { name: "NumPy/Pandas", category: "tools", level: "Proficient", icon: SiPandas, color: "#150458", tag: "Data Analysis" },
+  { name: "NumPy/Pandas", category: "tools", level: "Proficient", icon: SiPandas, color: "#6366f1", tag: "Data Analysis" },
   { name: "Jupyter", category: "tools", level: "Proficient", icon: SiJupyter, color: "#f37626", tag: "Notebooks" },
 ];
 
 export default function Skills() {
-  const [activeTab, setActiveTab] = useState("languages");
+  const [activeTab, setActiveTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSkill, setSelectedSkill] = useState(null);
+  const [showChart, setShowChart] = useState(true);
 
-  // Marquee ticker logic
+  const gridRef = useRef(null);
   const trackRef = useRef(null);
   const x = useMotionValue(0);
 
+  // Marquee ticker logic
   useEffect(() => {
     let id;
     let last = performance.now();
@@ -124,10 +130,81 @@ export default function Skills() {
     });
   }, [activeTab, searchQuery]);
 
+  // Anime.js staggered wave whenever activeTab changes
+  useEffect(() => {
+    if (!gridRef.current) return;
+    const cards = gridRef.current.querySelectorAll(".skill-anime-card");
+    if (!cards.length) return;
+    const anim = animate(cards, {
+      scale: [0.92, 1],
+      translateY: [14, 0],
+      opacity: [0.4, 1],
+      delay: stagger(28),
+      duration: 420,
+      ease: "outExpo",
+    });
+    return () => anim.revert();
+  }, [activeTab]);
+
+  // Apache ECharts Skill Depth & Architecture Matrix Option
+  const skillChartOption = useMemo(
+    () => ({
+      backgroundColor: "transparent",
+      tooltip: {
+        trigger: "axis",
+        axisPointer: { type: "shadow" },
+        backgroundColor: "rgba(9, 13, 26, 0.94)",
+        borderColor: "rgba(56, 189, 248, 0.4)",
+        textStyle: { color: "#f8fafc", fontSize: 12 },
+        formatter: (params) => {
+          const item = params[0];
+          return `<b>${item.name}</b><br/>Proficiency Index: <b>${item.value}%</b>`;
+        },
+      },
+      grid: { left: "3%", right: "6%", bottom: "4%", top: "8%", containLabel: true },
+      xAxis: {
+        type: "value",
+        max: 100,
+        splitLine: { lineStyle: { color: "rgba(255,255,255,0.06)", type: "dashed" } },
+        axisLabel: { color: "#94a3b8", fontSize: 11, formatter: "{value}%" },
+      },
+      yAxis: {
+        type: "category",
+        data: [
+          "WebGL & Creative UI",
+          "Databases & NoSQL",
+          "React & TypeScript",
+          "Node.js & Distributed APIs",
+          "AWS Cloud & CDK",
+          "Java & Algorithms",
+        ],
+        axisLine: { lineStyle: { color: "rgba(255,255,255,0.15)" } },
+        axisLabel: { color: "#e2e8f0", fontFamily: "JetBrains Mono, monospace", fontSize: 11 },
+      },
+      series: [
+        {
+          type: "bar",
+          barWidth: 16,
+          showBackground: true,
+          backgroundStyle: { color: "rgba(255,255,255,0.04)", borderRadius: 8 },
+          itemStyle: {
+            borderRadius: 8,
+            color: (params) => {
+              const palette = ["#ec4899", "#10b981", "#38bdf8", "#8b5cf6", "#f59e0b", "#06b6d4"];
+              return palette[params.dataIndex % palette.length];
+            },
+          },
+          data: [86, 88, 92, 93, 94, 96],
+        },
+      ],
+    }),
+    []
+  );
+
   return (
     <section
       id="skills"
-      className="relative w-full py-12 sm:py-20 bg-[#05070f] text-white overflow-hidden"
+      className="relative w-full py-16 sm:py-24 bg-[#05070f] text-white overflow-hidden"
     >
       <ParticleBackground />
 
@@ -141,8 +218,8 @@ export default function Skills() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Compact Header */}
-        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider mb-2">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider mb-2">
             Technical Stack
           </div>
 
@@ -151,7 +228,7 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight"
           >
             Skills &amp;{" "}
             <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
@@ -159,14 +236,43 @@ export default function Skills() {
             </span>
           </motion.h2>
 
-          <p className="mt-1.5 sm:mt-2.5 text-slate-300 text-xs sm:text-sm max-w-lg mx-auto">
+          <p className="mt-2 text-slate-300 text-xs sm:text-sm max-w-lg mx-auto">
             Cloud architectures, competitive problem solving, and full-stack development.
           </p>
         </div>
 
-        {/* Compact Filter Controls */}
+        {/* Watermelon UI Bento Analytics Toggle + Apache ECharts Bar Chart */}
+        <div className="mb-8">
+          <div className="flex items-center justify-end mb-3">
+            <button
+              onClick={() => {
+                playUiSound("toggle");
+                setShowChart((v) => !v);
+              }}
+              className="px-3 py-1.5 rounded-full bg-slate-900/80 border border-white/15 hover:border-cyan-400/50 text-[11px] font-mono text-cyan-300 transition-colors cursor-pointer"
+            >
+              {showChart ? "Hide ECharts Depth Matrix" : "Show ECharts Depth Matrix"}
+            </button>
+          </div>
+
+          {showChart && (
+            <CoconutCard className="p-4 sm:p-6">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-mono text-cyan-300 uppercase tracking-wider">
+                  Apache ECharts • Stack Depth Index
+                </span>
+                <span className="text-[11px] font-mono text-slate-400">
+                  Production &amp; System Benchmarks
+                </span>
+              </div>
+              <EChartBox option={skillChartOption} className="w-full h-[215px]" />
+            </CoconutCard>
+          )}
+        </div>
+
+        {/* Filter Controls */}
         <div className="mb-5 sm:mb-6 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-          {/* Category Tabs: smooth swipeable ribbon */}
+          {/* Category Tabs */}
           <div className="w-full sm:w-auto flex items-center gap-1 p-1 rounded-xl bg-slate-900/80 border border-white/10 backdrop-blur-xl overflow-x-auto no-scrollbar">
             {CATEGORIES.map((cat) => {
               const isActive = activeTab === cat.id;
@@ -177,7 +283,7 @@ export default function Skills() {
                     playUiSound("tab");
                     setActiveTab(cat.id);
                   }}
-                  className={`relative px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all duration-200 ${
+                  className={`relative px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
                     isActive ? "text-white" : "text-slate-400 hover:text-white"
                   }`}
                   data-cursor-text={cat.label}
@@ -196,19 +302,19 @@ export default function Skills() {
           </div>
 
           {/* Quick Search Input */}
-          <div className="relative w-full sm:w-52 shrink-0">
+          <div className="relative w-full sm:w-56 shrink-0">
             <input
               type="text"
               placeholder="Search tech..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-3 py-1.5 pl-8 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-slate-400 text-xs focus:outline-none focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/60 transition-all backdrop-blur-md"
+              className="w-full px-3 py-2 pl-8 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-slate-400 text-xs focus:outline-none focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/60 transition-all backdrop-blur-md"
             />
             <span className="absolute left-2.5 top-2 text-slate-400 text-xs">🔍</span>
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1.5 text-xs text-slate-400 hover:text-white"
+                className="absolute right-2.5 top-2 text-xs text-slate-400 hover:text-white cursor-pointer"
               >
                 ✕
               </button>
@@ -216,77 +322,67 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* 
-          PHONE-OPTIMIZED RESPONSIVE GRID:
-          - Phone (< 640px): 2 or 3 columns of sleek horizontal capsule pills with small 14px-16px icons.
-            Takes minimal vertical height, fits on 1 screen without endless scrolling!
-          - Tablet / Desktop (>= 640px): Expands into elegant glass cards with tech details.
-        */}
-        <motion.div
-          layout
-          className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2 sm:gap-3"
+        {/* Responsive Tilted Pixel Skill Cards Grid */}
+        <div
+          ref={gridRef}
+          className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5"
         >
-          <AnimatePresence mode="popLayout">
-            {filteredSkills.map((skill) => {
-              const Icon = skill.icon;
-              const isSelected = selectedSkill?.name === skill.name;
-              return (
-                <motion.div
-                  key={skill.name}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.18 }}
-                  whileHover={{ scale: 1.03, y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => {
-                    playUiSound("click");
-                    setSelectedSkill(isSelected ? null : skill);
-                  }}
-                  className={`group relative p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-900/70 border backdrop-blur-xl transition-all duration-200 cursor-pointer flex flex-row sm:flex-col items-center sm:justify-center text-left sm:text-center gap-2 sm:gap-1 overflow-hidden min-h-[44px] sm:min-h-[100px] ${
-                    isSelected
-                      ? "border-cyan-400 ring-1 ring-cyan-400/40 bg-slate-800/90"
-                      : "border-white/10 hover:border-white/30 hover:bg-slate-800/60"
-                  }`}
-                  data-cursor-text={skill.name}
+          {filteredSkills.map((skill) => {
+            const Icon = skill.icon;
+            const isSelected = selectedSkill?.name === skill.name;
+            return (
+              <TiltedCard
+                key={skill.name}
+                maxTilt={12}
+                scale={1.04}
+                glareColor={`${skill.color}30`}
+                onClick={() => {
+                  playUiSound("click");
+                  setSelectedSkill(isSelected ? null : skill);
+                }}
+                className={`skill-anime-card group relative p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900/75 border backdrop-blur-xl transition-colors duration-200 cursor-pointer flex flex-row sm:flex-col items-center sm:justify-center text-left sm:text-center gap-2 sm:gap-1 overflow-hidden min-h-[46px] sm:min-h-[108px] ${
+                  isSelected
+                    ? "border-cyan-400 ring-1 ring-cyan-400/40 bg-slate-800/90"
+                    : "border-white/10 hover:border-white/30 hover:bg-slate-800/70"
+                }`}
+                data-cursor-text={skill.name}
+              >
+                <PixelCanvas colors={[skill.color, "#38bdf8"]} gap={7} speed={30} />
+
+                {/* Subtle brand glow on hover */}
+                <div
+                  className="absolute -top-6 -right-6 w-16 h-16 rounded-full opacity-0 group-hover:opacity-25 transition-opacity duration-200 blur-lg pointer-events-none"
+                  style={{ backgroundColor: skill.color }}
+                />
+
+                {/* Level Tag (Desktop only) */}
+                <div className="relative z-10 hidden sm:flex w-full items-center justify-end mb-1">
+                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-400 border border-white/5">
+                    {skill.level}
+                  </span>
+                </div>
+
+                {/* Icon Container */}
+                <div
+                  className="relative z-10 w-6 h-6 sm:w-9 sm:h-9 rounded-lg bg-black/55 border border-white/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110"
+                  style={{ color: skill.color }}
                 >
-                  {/* Subtle brand glow on hover */}
-                  <div
-                    className="absolute -top-6 -right-6 w-16 h-16 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-200 blur-lg pointer-events-none"
-                    style={{ backgroundColor: skill.color }}
-                  />
+                  <Icon className="text-xs sm:text-xl drop-shadow-sm" />
+                </div>
 
-                  {/* Level Tag (Desktop only) */}
-                  <div className="hidden sm:flex w-full items-center justify-end mb-1">
-                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/5 text-slate-400 border border-white/5">
-                      {skill.level}
-                    </span>
-                  </div>
-
-                  {/* Icon Container: Micro badge on mobile, full tile on desktop */}
-                  <div
-                    className="w-6 h-6 sm:w-9 sm:h-9 rounded-lg bg-black/50 border border-white/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
-                    style={{ color: skill.color }}
-                  >
-                    <Icon className="text-xs sm:text-xl drop-shadow-sm" />
-                  </div>
-
-                  {/* Tech Name */}
-                  <div className="min-w-0 flex-1 sm:w-full">
-                    <h3 className="text-[11px] sm:text-xs font-semibold text-white group-hover:text-cyan-200 transition-colors truncate">
-                      {skill.name}
-                    </h3>
-                    {/* Tech Tag (Desktop only) */}
-                    <p className="hidden md:block text-[9px] text-slate-400 line-clamp-1 mt-0.5">
-                      {skill.tag}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                {/* Tech Name */}
+                <div className="relative z-10 min-w-0 flex-1 sm:w-full">
+                  <h3 className="text-[11px] sm:text-xs font-semibold text-white group-hover:text-cyan-200 transition-colors truncate">
+                    {skill.name}
+                  </h3>
+                  <p className="hidden md:block text-[9px] text-slate-400 line-clamp-1 mt-0.5">
+                    {skill.tag}
+                  </p>
+                </div>
+              </TiltedCard>
+            );
+          })}
+        </div>
 
         {filteredSkills.length === 0 && (
           <div className="text-center py-8 text-slate-400">
@@ -296,7 +392,7 @@ export default function Skills() {
                 setSearchQuery("");
                 setActiveTab("all");
               }}
-              className="mt-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs"
+              className="mt-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs cursor-pointer"
             >
               Reset Filters
             </button>
@@ -322,7 +418,7 @@ export default function Skills() {
                 <div className="min-w-0">
                   <h4 className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
                     {selectedSkill.name}
-                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
                       {selectedSkill.level}
                     </span>
                   </h4>
@@ -336,13 +432,13 @@ export default function Skills() {
                 <a
                   href="#projects"
                   onClick={() => playUiSound("click")}
-                  className="px-2.5 py-1 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors shadow-sm"
+                  className="px-3 py-1 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors shadow-sm"
                 >
                   Projects →
                 </a>
                 <button
                   onClick={() => setSelectedSkill(null)}
-                  className="p-1 text-slate-400 hover:text-white text-xs"
+                  className="p-1 text-slate-400 hover:text-white text-xs cursor-pointer"
                 >
                   ✕
                 </button>
