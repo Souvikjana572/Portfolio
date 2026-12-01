@@ -202,7 +202,7 @@ function ShowcaseView({ projects }) {
   );
 }
 
-export default function Projects() {
+export default function Projects({ doomsdayMode = false }) {
   const isMobile = useIsMobile();
   const [viewMode, setViewMode] = useState("gallery"); // "gallery" | "showcase" | "grid"
   const [activeCategory, setActiveCategory] = useState("all");
@@ -293,20 +293,20 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative z-10 text-zinc-100 bg-transparent border-t border-white/[0.06] overflow-x-clip"
+      className="relative z-10 text-zinc-100 bg-transparent border-t theme-divider overflow-x-clip"
     >
       <div className="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-1.5">
-            Selected Work
+            {doomsdayMode ? "Incursion Lab // Builds" : "Selected Work"}
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-white">
-            Featured Projects
+            {doomsdayMode ? "Deployed Artifacts" : "Featured Projects"}
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-zinc-900/80 border border-white/[0.08]">
+          <div className="flex items-center gap-1 p-1 rounded-xl theme-surface border">
             {[
               { id: "all", label: "All" },
               { id: "mobile", label: "Mobile" },
@@ -324,7 +324,9 @@ export default function Projects() {
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                   activeCategory === cat.id
-                    ? "bg-zinc-100 text-zinc-950"
+                    ? doomsdayMode
+                      ? "bg-emerald-400 text-emerald-950"
+                      : "bg-zinc-100 text-zinc-950"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -333,7 +335,7 @@ export default function Projects() {
             ))}
           </div>
 
-          <div className="flex items-center p-1 rounded-xl bg-zinc-900/80 border border-white/[0.08]">
+          <div className="flex items-center p-1 rounded-xl theme-surface border">
             <button
               onClick={() => {
                 playUiSound("toggle");
@@ -342,7 +344,9 @@ export default function Projects() {
               title="3D Gallery"
               className={`px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
                 viewMode === "gallery"
-                  ? "bg-zinc-100 text-zinc-950 font-medium"
+                  ? doomsdayMode
+                    ? "bg-emerald-400 text-emerald-950 font-medium"
+                    : "bg-zinc-100 text-zinc-950 font-medium"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -357,7 +361,9 @@ export default function Projects() {
               title="Scroll Showcase"
               className={`px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
                 viewMode === "showcase"
-                  ? "bg-zinc-100 text-zinc-950 font-medium"
+                  ? doomsdayMode
+                    ? "bg-emerald-400 text-emerald-950 font-medium"
+                    : "bg-zinc-100 text-zinc-950 font-medium"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -372,7 +378,9 @@ export default function Projects() {
               title="Card Grid"
               className={`px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
                 viewMode === "grid"
-                  ? "bg-zinc-100 text-zinc-950 font-medium"
+                  ? doomsdayMode
+                    ? "bg-emerald-400 text-emerald-950 font-medium"
+                    : "bg-zinc-100 text-zinc-950 font-medium"
                   : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -383,7 +391,7 @@ export default function Projects() {
         </div>
       </div>
 
-      {viewMode === "gallery" && <Gallery3D projects={filteredProjects} />}
+      {viewMode === "gallery" && <Gallery3D projects={filteredProjects} doomsdayMode={doomsdayMode} />}
 
       {viewMode === "showcase" && <ShowcaseView projects={projects} />}
 
@@ -403,7 +411,7 @@ export default function Projects() {
                   maxTilt={7}
                   scale={1.01}
                   glareColor="rgba(255, 255, 255, 0.14)"
-                  className="group relative h-full rounded-2xl overflow-hidden bg-zinc-900/55 border border-white/[0.08] hover:border-white/20 transition-colors duration-300 flex flex-col justify-between"
+                  className="group relative h-full rounded-2xl overflow-hidden theme-surface border hover:border-[var(--border-hover)] transition-colors duration-300 flex flex-col justify-between"
                 >
                   <PixelCanvas
                     colors={[project.color, "#e4e4e7", "#71717a"]}

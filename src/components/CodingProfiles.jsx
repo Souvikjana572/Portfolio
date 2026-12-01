@@ -16,7 +16,7 @@ const parseNum = (val, fallback) => {
   return fallback;
 };
 
-const CodingProfiles = () => {
+const CodingProfiles = ({ doomsdayMode = false }) => {
   const [chartTab, setChartTab] = useState("totals"); // "totals" | "difficulty" | "share"
   const [stats, setStats] = useState({
     codeforces: {},
@@ -278,7 +278,7 @@ const CodingProfiles = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-1.5">
-            Competitive Programming
+            {doomsdayMode ? "Combat Benchmarks" : "Competitive Programming"}
           </span>
           <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-display">
             Profiles &amp; Benchmarks
@@ -329,7 +329,7 @@ const CodingProfiles = () => {
 
                     <h4 className="text-base font-semibold text-white">{profile.name}</h4>
 
-                    <div className="my-4 p-3.5 rounded-xl bg-zinc-950/75 border border-white/[0.06]">
+                    <div className="my-4 p-3.5 rounded-xl theme-inset border">
                       <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
                         {profile.primaryLabel}
                       </div>
@@ -345,7 +345,7 @@ const CodingProfiles = () => {
                       {profile.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="p-2 rounded-lg bg-zinc-950/50 border border-white/[0.05] text-center"
+                          className="p-2 rounded-lg theme-inset border text-center"
                         >
                           <div className="text-[10px] text-zinc-500 font-mono">{m.label}</div>
                           <div className="text-xs font-semibold text-zinc-200 mt-0.5">{m.count}</div>
@@ -354,7 +354,7 @@ const CodingProfiles = () => {
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs text-zinc-400 group-hover:text-zinc-200 transition-colors">
+                  <div className="mt-5 pt-3 border-t theme-divider flex items-center justify-between text-xs text-zinc-400 group-hover:text-zinc-200 transition-colors">
                     <span>Open profile</span>
                     <FaExternalLinkAlt className="text-[10px]" />
                   </div>
@@ -377,7 +377,7 @@ const CodingProfiles = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-zinc-950/80 border border-white/[0.08] w-fit">
+          <div className="flex items-center gap-1 p-1 rounded-xl theme-inset border w-fit">
             {[
               { id: "totals", label: "Platform Totals", Icon: FaChartBar },
               { id: "difficulty", label: "LC & GFG Split", Icon: BsLayersFill },
@@ -393,7 +393,9 @@ const CodingProfiles = () => {
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                     chartTab === tab.id
-                      ? "bg-zinc-100 text-zinc-950"
+                      ? doomsdayMode
+                        ? "bg-emerald-500 text-emerald-950"
+                        : "bg-zinc-100 text-zinc-950"
                       : "text-zinc-400 hover:text-zinc-100"
                   }`}
                 >

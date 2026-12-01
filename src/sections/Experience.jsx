@@ -141,7 +141,7 @@ function TimelineDateMarker({ label, dateTime, position, isLeft, isMobile }) {
   );
 }
 
-function TimelineItem({ experience, index, isMobile }) {
+function TimelineItem({ experience, index, isMobile, doomsdayMode }) {
   const isLeft = !isMobile && index % 2 === 0;
   const alignment = isMobile
     ? "ml-10 pl-4"
@@ -171,7 +171,9 @@ function TimelineItem({ experience, index, isMobile }) {
         whileInView={{ scale: 1 }}
         transition={{ duration: 0.35, delay: 0.08 }}
         viewport={{ once: true }}
-        className="absolute left-4 top-10 z-20 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-zinc-950 bg-sky-400 md:left-1/2"
+        className={`absolute left-4 top-10 z-20 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-zinc-950 md:left-1/2 ${
+          doomsdayMode ? "bg-emerald-400" : "bg-sky-400"
+        }`}
       />
 
       <motion.article
@@ -229,7 +231,7 @@ function TimelineItem({ experience, index, isMobile }) {
           <div className="mt-4 space-y-2">
             {experience.highlights.map((highlight, idx) => (
               <div key={idx} className="flex items-start gap-2.5 text-xs text-zinc-300">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${doomsdayMode ? "bg-emerald-400" : "bg-sky-400"}`} />
                 <p className="leading-snug">{highlight}</p>
               </div>
             ))}
@@ -268,7 +270,7 @@ function TimelineItem({ experience, index, isMobile }) {
   );
 }
 
-const Experience = () => {
+const Experience = ({ doomsdayMode = false }) => {
   const timelineRef = useRef(null);
   const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({
@@ -284,13 +286,13 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="relative z-10 overflow-hidden bg-transparent py-24 text-zinc-100 border-t border-white/[0.06]"
+      className="relative z-10 overflow-hidden bg-transparent py-24 text-zinc-100 border-t theme-divider"
       aria-label="Professional experience"
     >
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="mb-14 max-w-2xl">
           <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-1.5">
-            Career
+            {doomsdayMode ? "Timeline Log" : "Career"}
           </span>
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
@@ -299,7 +301,7 @@ const Experience = () => {
             viewport={{ once: true }}
             className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-display"
           >
-            Engineering Experience
+            {doomsdayMode ? "Field Experience" : "Engineering Experience"}
           </motion.h2>
           <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
             Production backend systems, multi-region cloud migrations, and full-stack product delivery.
@@ -311,7 +313,9 @@ const Experience = () => {
 
           <motion.div
             style={{ scaleY: lineScale }}
-            className="absolute bottom-0 left-4 top-0 w-px origin-top -translate-x-1/2 bg-sky-400 md:left-1/2"
+            className={`absolute bottom-0 left-4 top-0 w-px origin-top -translate-x-1/2 md:left-1/2 ${
+              doomsdayMode ? "bg-emerald-400" : "bg-sky-400"
+            }`}
           />
 
           <div className="space-y-20 md:space-y-24">
@@ -321,6 +325,7 @@ const Experience = () => {
                 experience={experience}
                 index={index}
                 isMobile={isMobile}
+                doomsdayMode={doomsdayMode}
               />
             ))}
           </div>

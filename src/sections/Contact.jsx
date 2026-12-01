@@ -11,7 +11,7 @@ const SERVICE_ID = import.meta.env.VITE_SERVICE_ID || "service_souvik";
 const TEMPLATE_ID = import.meta.env.VITE_TEMPLATE_ID || "template_xtbbifm";
 const PUBLIC_KEY = import.meta.env.VITE_PUBLIC_KEY || "MxdypWlYRQaV1hlJj";
 
-export default function Contact() {
+export default function Contact({ doomsdayMode = false }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -84,7 +84,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="w-full relative z-10 bg-transparent text-zinc-100 py-24 px-5 sm:px-8 border-t border-white/[0.06]"
+      className="w-full relative z-10 bg-transparent text-zinc-100 py-24 px-5 sm:px-8 border-t theme-divider"
     >
       <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <motion.div
@@ -105,18 +105,20 @@ export default function Contact() {
           </TiltedCard>
 
           <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-1.5">
-            Contact
+            {doomsdayMode ? "Comms Link" : "Contact"}
           </span>
 
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-white">
-            Get in touch
+            {doomsdayMode ? "Open a channel" : "Get in touch"}
           </h2>
 
           <p className="mt-3 text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Open to collaborating on engineering projects, discussing distributed systems, or connecting directly.
+            {doomsdayMode
+              ? "Ready to collaborate on resilient systems, ambitious builds, or engineering roles before the next incursion."
+              : "Open to collaborating on engineering projects, discussing distributed systems, or connecting directly."}
           </p>
 
-          <div className="mt-6 p-3 rounded-xl bg-zinc-900/70 border border-white/[0.08] flex items-center justify-between gap-3 w-full max-w-md">
+          <div className="mt-6 p-3 rounded-xl theme-surface border flex items-center justify-between gap-3 w-full max-w-md">
             <div className="flex items-center gap-3 overflow-hidden">
               <div className="w-8 h-8 rounded-lg bg-zinc-950 border border-white/10 text-zinc-400 flex items-center justify-center shrink-0">
                 <FaEnvelope className="text-xs" />
@@ -250,7 +252,13 @@ export default function Contact() {
                 cursorText="Send"
               >
                 <FaPaperPlane className="text-xs" />
-                <span>{status === "sending" ? "Sending..." : "Send Message"}</span>
+                <span>
+                  {status === "sending"
+                    ? "Transmitting..."
+                    : doomsdayMode
+                    ? "Transmit Message"
+                    : "Send Message"}
+                </span>
               </CoconutButton>
             </form>
           </CoconutCard>

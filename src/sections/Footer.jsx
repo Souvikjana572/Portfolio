@@ -28,14 +28,14 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-const Footer = () => {
+const Footer = ({ doomsdayMode = false }) => {
   const scrollToTop = () => {
     playUiSound("button");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="relative z-10 bg-zinc-950/40 backdrop-blur-[2px] border-t border-white/[0.06] pt-14 pb-12">
+    <footer className="relative z-10 theme-nav backdrop-blur-[2px] border-t theme-divider pt-14 pb-12">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
         <motion.button
           onClick={scrollToTop}
@@ -53,7 +53,9 @@ const Footer = () => {
           Souvik Jana
         </h2>
         <p className="mt-1.5 text-xs font-mono text-zinc-500">
-          Software Engineer • Distributed Systems • Full Stack
+          {doomsdayMode
+            ? "Software Engineer • Distributed Systems • Doomsday Protocol"
+            : "Software Engineer • Distributed Systems • Full Stack"}
         </p>
 
         <nav className="my-7 flex flex-wrap justify-center gap-5 text-xs sm:text-sm text-zinc-400">

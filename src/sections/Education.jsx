@@ -48,16 +48,16 @@ const educationData = [
   },
 ];
 
-export default function Education() {
+export default function Education({ doomsdayMode = false }) {
   return (
     <section
       id="education"
-      className="w-full py-24 bg-transparent text-zinc-100 relative z-10 border-t border-white/[0.06]"
+      className="w-full py-24 bg-transparent text-zinc-100 relative z-10 border-t theme-divider"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl mb-12">
           <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-1.5">
-            Academics
+            {doomsdayMode ? "Origin // Academics" : "Academics"}
           </span>
           <motion.h2
             className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-white"
@@ -98,11 +98,11 @@ export default function Education() {
                     <h3 className="text-base font-semibold text-white mt-1">
                       {item.institution}
                     </h3>
-                    <p className="text-xs text-sky-400 font-medium mt-1">
+                    <p className="text-xs theme-accent font-medium mt-1">
                       {item.degree}
                     </p>
 
-                    <div className="my-5 p-3.5 rounded-xl bg-zinc-950/75 border border-white/[0.06] flex items-center justify-between">
+                    <div className="my-5 p-3.5 rounded-xl theme-inset border flex items-center justify-between">
                       <div>
                         <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
                           {item.scoreLabel}

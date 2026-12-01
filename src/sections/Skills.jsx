@@ -78,7 +78,7 @@ const SKILLS_DATA = [
   { name: "Jupyter", category: "tools", level: "Proficient", icon: SiJupyter, color: "#f37626", tag: "Notebooks" },
 ];
 
-export default function Skills() {
+export default function Skills({ doomsdayMode = false }) {
   const [activeTab, setActiveTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSkill, setSelectedSkill] = useState(null);
@@ -156,27 +156,27 @@ export default function Skills() {
           barWidth: 16,
           itemStyle: {
             borderRadius: [0, 6, 6, 0],
-            color: "#38bdf8",
+            color: doomsdayMode ? "#10b981" : "#38bdf8",
           },
           data: counts.map((c) => c.count),
         },
       ],
     };
-  }, []);
+  }, [doomsdayMode]);
 
   return (
     <section
       id="skills"
-      className="relative z-10 w-full py-20 bg-transparent text-zinc-100 border-t border-white/[0.06]"
+      className="relative z-10 w-full py-20 bg-transparent text-zinc-100 border-t theme-divider"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-1.5">
-              Technical Stack
+              {doomsdayMode ? "Arsenal // Tech Matrix" : "Technical Stack"}
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-white">
-              Tools &amp; Technologies
+              {doomsdayMode ? "Engineering Arsenal" : "Tools & Technologies"}
             </h2>
           </div>
 
@@ -202,7 +202,7 @@ export default function Skills() {
 
         {/* Filter Controls */}
         <div className="mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="w-full sm:w-auto flex items-center gap-1 p-1 rounded-xl bg-zinc-900/80 border border-white/[0.08] overflow-x-auto no-scrollbar">
+          <div className="w-full sm:w-auto flex items-center gap-1 p-1 rounded-xl theme-surface border overflow-x-auto no-scrollbar">
             {CATEGORIES.map((cat) => {
               const isActive = activeTab === cat.id;
               return (
@@ -213,7 +213,11 @@ export default function Skills() {
                     setActiveTab(cat.id);
                   }}
                   className={`relative px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    isActive ? "text-zinc-950" : "text-zinc-400 hover:text-zinc-100"
+                    isActive
+                      ? doomsdayMode
+                        ? "text-emerald-950"
+                        : "text-zinc-950"
+                      : "text-zinc-400 hover:text-zinc-100"
                   }`}
                   data-cursor-text={cat.label}
                 >
@@ -221,7 +225,9 @@ export default function Skills() {
                   {isActive && (
                     <motion.div
                       layoutId="activeSkillTab"
-                      className="absolute inset-0 rounded-lg bg-zinc-100 -z-10"
+                      className={`absolute inset-0 rounded-lg -z-10 ${
+                        doomsdayMode ? "bg-emerald-400" : "bg-zinc-100"
+                      }`}
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -237,7 +243,7 @@ export default function Skills() {
               placeholder="Filter stack..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-3 py-2 pl-8 pr-8 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-zinc-100 placeholder-zinc-500 text-xs focus:outline-none focus:border-white/25 transition-colors"
+              className="w-full px-3 py-2 pl-8 pr-8 rounded-xl theme-surface border text-zinc-100 placeholder-zinc-500 text-xs focus:outline-none focus:border-[var(--border-hover)] transition-colors"
             />
             {searchQuery && (
               <button
@@ -269,8 +275,8 @@ export default function Skills() {
                 }}
                 className={`skill-anime-card group relative p-3 rounded-xl border transition-all duration-200 cursor-pointer flex flex-row sm:flex-col items-center sm:justify-center text-left sm:text-center gap-2.5 sm:gap-1.5 min-h-[46px] sm:min-h-[96px] ${
                   isSelected
-                    ? "border-sky-400/60 bg-zinc-800/80"
-                    : "border-white/[0.07] bg-zinc-900/45 hover:border-white/20 hover:bg-zinc-900/80"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                    : "theme-surface hover:border-[var(--border-hover)]"
                 }`}
                 data-cursor-text={skill.name}
               >

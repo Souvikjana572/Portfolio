@@ -9,7 +9,7 @@ import { CoconutCard, CoconutButton } from "../components/ui/CoconutUI";
 import { FaGraduationCap, FaBriefcase, FaCode, FaCloud, FaDownload } from "react-icons/fa";
 import resumePdf from "../assets/Resume.pdf";
 
-export default function About() {
+export default function About({ doomsdayMode = false }) {
   const specsRef = useRef(null);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="w-full relative z-10 bg-transparent text-zinc-100 py-24 border-t border-white/[0.06]"
+      className="w-full relative z-10 bg-transparent text-zinc-100 py-24 border-t theme-divider"
       aria-label="About Souvik Jana"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col gap-20">
@@ -86,11 +86,13 @@ export default function About() {
               {/* Bio & Specs */}
               <div className="flex-1 flex flex-col justify-center text-center lg:text-left">
                 <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">
-                  About
+                  {doomsdayMode ? "Dossier // 01" : "About"}
                 </span>
 
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-white">
-                  Systems engineer focused on scale &amp; reliability.
+                  {doomsdayMode
+                    ? "Engineering resilient systems across regions & timelines."
+                    : "Systems engineer focused on scale & reliability."}
                 </h2>
 
                 <p className="mt-4 text-zinc-400 leading-relaxed text-sm sm:text-base">
@@ -112,7 +114,7 @@ export default function About() {
                     return (
                       <div
                         key={item.label}
-                        className="about-spec-pill p-3 rounded-xl bg-zinc-950/70 border border-white/[0.07] text-left"
+                        className="about-spec-pill p-3 rounded-xl theme-inset border text-left"
                       >
                         <SpecIcon className="text-zinc-400 text-xs mb-1.5" />
                         <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
@@ -158,7 +160,7 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <CodingProfiles />
+          <CodingProfiles doomsdayMode={doomsdayMode} />
         </motion.div>
       </div>
     </section>

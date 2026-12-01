@@ -5,20 +5,62 @@
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
     --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+
+    --bg-base: #09090b;
+    --bg-surface: rgba(24, 24, 27, 0.58);
+    --bg-inset: rgba(9, 9, 11, 0.78);
+    --bg-nav: rgba(9, 9, 11, 0.82);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.22);
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --accent-border: rgba(56, 189, 248, 0.35);
+    --btn-primary-bg: #f4f4f5;
+    --btn-primary-text: #09090b;
+    --btn-primary-hover: #ffffff;
+    --spotlight-default: rgba(255, 255, 255, 0.055);
+    --grid-line: rgba(255, 255, 255, 0.025);
+    --cursor-dot: #38bdf8;
+    --cursor-ring: rgba(168, 85, 247, 0.55);
+    --cursor-ring-hover: rgba(56, 189, 248, 0.85);
+    --cursor-glow: rgba(56, 189, 248, 0.28);
+  }
+
+  html[data-doomsday="true"] {
+    --bg-base: #030a07;
+    --bg-surface: rgba(6, 24, 17, 0.68);
+    --bg-inset: rgba(3, 13, 9, 0.85);
+    --bg-nav: rgba(3, 13, 9, 0.86);
+    --border-subtle: rgba(16, 185, 129, 0.22);
+    --border-hover: rgba(52, 211, 153, 0.45);
+    --accent: #34d399;
+    --accent-soft: rgba(16, 185, 129, 0.16);
+    --accent-border: rgba(52, 211, 153, 0.45);
+    --btn-primary-bg: #10b981;
+    --btn-primary-text: #022c22;
+    --btn-primary-hover: #34d399;
+    --spotlight-default: rgba(16, 185, 129, 0.12);
+    --grid-line: rgba(16, 185, 129, 0.055);
+    --cursor-dot: #34d399;
+    --cursor-ring: rgba(16, 185, 129, 0.6);
+    --cursor-ring-hover: rgba(163, 230, 53, 0.9);
+    --cursor-glow: rgba(16, 185, 129, 0.36);
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #09090b;
+    background-color: var(--bg-base);
     color: #f4f4f5;
     font-family: var(--font-sans);
+    transition: background-color 0.35s ease;
   }
 
   body {
-    background-color: #09090b;
+    background-color: var(--bg-base);
     overflow-x: hidden;
     margin: 0;
     padding: 0;
+    transition: background-color 0.35s ease;
   }
 
   ::-webkit-scrollbar {
@@ -27,7 +69,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090b;
+    background: var(--bg-base);
   }
 
   ::-webkit-scrollbar-thumb {
@@ -39,18 +81,69 @@
     background: #3f3f46;
   }
 
+  html[data-doomsday="true"] ::-webkit-scrollbar-thumb {
+    background: #065f46;
+  }
+
+  html[data-doomsday="true"] ::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
+  }
+
   ::selection {
     background: rgba(56, 189, 248, 0.25);
     color: #ffffff;
   }
+
+  html[data-doomsday="true"] ::selection {
+    background: rgba(16, 185, 129, 0.34);
+    color: #ecfdf5;
+  }
 }
 
-/* Subtle architectural grid */
 .studio-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+.theme-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.theme-inset {
+  background-color: var(--bg-inset);
+  border-color: var(--border-subtle);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.theme-nav {
+  background-color: var(--bg-nav);
+  border-color: var(--border-subtle);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.theme-divider {
+  border-color: var(--border-subtle);
+  transition: border-color 0.35s ease;
+}
+
+.theme-accent {
+  color: var(--accent);
+  transition: color 0.35s ease;
+}
+
+.theme-btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-btn-primary:hover {
+  background-color: var(--btn-primary-hover);
 }
 
 @media (max-width: 640px) {

@@ -3,13 +3,13 @@ import { motion } from "framer-motion";
 import { playUiSound } from "../../utils/sound";
 
 /**
- * Refined spotlight surface card with architectural border highlight.
+ * Refined spotlight surface card that adapts to the active UI theme.
  */
 export function CoconutCard({
   children,
   className = "",
-  spotlightColor = "rgba(255, 255, 255, 0.055)",
-  borderGlow = "rgba(255, 255, 255, 0.16)",
+  spotlightColor = "var(--spotlight-default)",
+  borderGlow = "var(--border-hover)",
   onClick,
   ...props
 }) {
@@ -30,7 +30,7 @@ export function CoconutCard({
       onMouseEnter={() => setOpacity(1)}
       onMouseLeave={() => setOpacity(0)}
       onClick={onClick}
-      className={`group relative overflow-hidden rounded-2xl bg-zinc-900/55 border border-white/[0.08] backdrop-blur-xl transition-colors duration-300 ${className}`}
+      className={`group relative overflow-hidden rounded-2xl theme-surface border backdrop-blur-xl ${className}`}
       {...props}
     >
       <div
@@ -57,7 +57,7 @@ export function CoconutCard({
 }
 
 /**
- * Tactile shimmer button with crisp high-contrast variants.
+ * Tactile shimmer button that respects the active UI theme.
  */
 export function CoconutButton({
   children,
@@ -73,16 +73,15 @@ export function CoconutButton({
   ...props
 }) {
   const variants = {
-    primary:
-      "bg-zinc-100 text-zinc-950 border border-white hover:bg-white shadow-sm",
+    primary: "theme-btn-primary border shadow-sm",
     cyan:
       "bg-sky-500/15 text-sky-200 border border-sky-400/35 hover:bg-sky-500/25 hover:border-sky-300/50",
     emerald:
       "bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 hover:bg-emerald-500/25 hover:border-emerald-300/50",
     glass:
-      "bg-zinc-900/80 text-zinc-100 border border-white/15 hover:border-white/30 hover:bg-zinc-800/90",
+      "theme-inset text-zinc-100 border hover:border-[var(--border-hover)]",
     subtle:
-      "bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-white/25 hover:bg-white/[0.08]",
+      "bg-white/[0.04] text-zinc-200 border border-[var(--border-subtle)] hover:border-[var(--border-hover)] hover:bg-white/[0.08]",
   };
 
   const baseClasses = `group relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium overflow-hidden transition-all duration-200 cursor-pointer disabled:opacity-60 ${variants[variant] || variants.primary} ${className}`;

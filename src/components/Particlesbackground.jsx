@@ -1,7 +1,12 @@
 import { useEffect, useRef } from "react";
 
-export default function ParticleBackground({ fixed = false }) {
+export default function ParticleBackground({ fixed = false, doomsdayMode = false }) {
   const canvasRef = useRef(null);
+  const doomsdayRef = useRef(doomsdayMode);
+
+  useEffect(() => {
+    doomsdayRef.current = doomsdayMode;
+  }, [doomsdayMode]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -22,12 +27,19 @@ export default function ParticleBackground({ fixed = false }) {
       radius: 170,
     };
 
-    // Color Palette matching portfolio theme
-    const colors = [
-      { r: 59, g: 130, b: 246 },  // Electric Blue (#3b82f6)
-      { r: 168, g: 85, b: 247 }, // Neon Purple (#a855f7)
-      { r: 6, g: 182, b: 212 },   // Cyan (#06b6d4)
-      { r: 255, g: 255, b: 255 }, // Glowing White
+    // Color Palettes
+    const defaultColors = [
+      { r: 59, g: 130, b: 246 },
+      { r: 168, g: 85, b: 247 },
+      { r: 6, g: 182, b: 212 },
+      { r: 255, g: 255, b: 255 },
+    ];
+
+    const doomColors = [
+      { r: 16, g: 185, b: 129 },  // Latverian Emerald
+      { r: 34, g: 197, b: 94 },   // Arcane Green
+      { r: 163, g: 230, b: 53 },  // Gamma Lime
+      { r: 228, g: 228, b: 231 }, // Titanium Silver
     ];
 
     // Particle Blueprint
@@ -39,9 +51,9 @@ export default function ParticleBackground({ fixed = false }) {
       reset() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.baseRadius = Math.random() * 2 + 1; // 1px to 3px
+        this.baseRadius = Math.random() * 2 + 1;
         this.radius = this.baseRadius;
-        this.colorObj = colors[Math.floor(Math.random() * colors.length)];
+        this.colorIdx = Math.floor(Math.random() * defaultColors.length);
         this.speedX = (Math.random() - 0.5) * 0.75;
         this.speedY = (Math.random() - 0.5) * 0.75;
         this.pulseAngle = Math.random() * Math.PI * 2;
@@ -53,7 +65,8 @@ export default function ParticleBackground({ fixed = false }) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        const { r, g, b } = this.colorObj;
+        const palette = doomsdayRef.current ? doomColors : defaultColors;
+        const { r, g, b } = palette[this.colorIdx % palette.length];
 
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${this.alpha})`;
         ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.8)`;
@@ -125,7 +138,9 @@ export default function ParticleBackground({ fixed = false }) {
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
             ctx.lineTo(particles[b].x, particles[b].y);
-            ctx.strokeStyle = `rgba(168, 85, 247, ${opacity * 0.28})`;
+            ctx.strokeStyle = doomsdayRef.current
+              ? `rgba(16, 185, 129, ${opacity * 0.34})`
+              : `rgba(168, 85, 247, ${opacity * 0.28})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
             ctx.restore();
@@ -144,7 +159,9 @@ export default function ParticleBackground({ fixed = false }) {
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${opacity * 0.45})`;
+            ctx.strokeStyle = doomsdayRef.current
+              ? `rgba(163, 230, 53, ${opacity * 0.5})`
+              : `rgba(59, 130, 246, ${opacity * 0.45})`;
             ctx.lineWidth = 1.0;
             ctx.stroke();
             ctx.restore();

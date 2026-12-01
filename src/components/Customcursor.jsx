@@ -72,7 +72,7 @@ export default function CustomCursor() {
     <>
       {/* Center glowing micro-dot */}
       <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-[9999] rounded-full bg-cyan-400"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] rounded-full"
         style={{
           x: mouseX,
           y: mouseY,
@@ -80,8 +80,9 @@ export default function CustomCursor() {
           translateY: "-50%",
           width: isHovered ? 6 : 8,
           height: isHovered ? 6 : 8,
-          boxShadow: "0 0 10px #22d3ee, 0 0 20px #06b6d4",
-          transition: "width 0.2s, height 0.2s",
+          backgroundColor: "var(--cursor-dot)",
+          boxShadow: "0 0 12px var(--cursor-dot)",
+          transition: "width 0.2s, height 0.2s, background-color 0.3s",
         }}
       />
 
@@ -96,20 +97,20 @@ export default function CustomCursor() {
           width: isHovered ? 52 : 34,
           height: isHovered ? 52 : 34,
           border: isHovered
-            ? "1.5px solid rgba(34, 211, 238, 0.9)"
-            : "1.5px solid rgba(168, 85, 247, 0.6)",
+            ? "1.5px solid var(--cursor-ring-hover)"
+            : "1.5px solid var(--cursor-ring)",
           background: isHovered
-            ? "radial-gradient(circle, rgba(34,211,238,0.15) 0%, rgba(168,85,247,0.05) 70%, transparent 100%)"
-            : "radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%)",
+            ? "radial-gradient(circle, var(--cursor-glow) 0%, transparent 72%)"
+            : "radial-gradient(circle, var(--accent-soft) 0%, transparent 70%)",
           scale: isClicked ? 0.8 : 1,
           boxShadow: isHovered
-            ? "0 0 25px rgba(34, 211, 238, 0.35), inset 0 0 15px rgba(168, 85, 247, 0.2)"
-            : "0 0 12px rgba(59, 130, 246, 0.2)",
-          transition: "width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, background 0.2s, box-shadow 0.2s",
+            ? "0 0 24px var(--cursor-glow)"
+            : "0 0 12px var(--accent-soft)",
+          transition: "width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, background 0.25s, box-shadow 0.25s",
         }}
       >
         {hoverText && (
-          <span className="text-[9px] font-mono tracking-wider font-semibold text-cyan-200 uppercase">
+          <span className="text-[9px] font-mono tracking-wider font-semibold theme-accent uppercase">
             {hoverText}
           </span>
         )}
@@ -117,7 +118,7 @@ export default function CustomCursor() {
 
       {/* Ambient soft glow trailing behind */}
       <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-[9997] rounded-full blur-2xl opacity-40"
+        className="pointer-events-none fixed top-0 left-0 z-[9997] rounded-full blur-2xl opacity-35"
         style={{
           x: smoothX,
           y: smoothY,
@@ -125,7 +126,7 @@ export default function CustomCursor() {
           translateY: "-50%",
           width: 90,
           height: 90,
-          background: "radial-gradient(circle, rgba(59,130,246,0.4) 0%, rgba(168,85,247,0.3) 50%, transparent 70%)",
+          background: "radial-gradient(circle, var(--cursor-glow) 0%, transparent 70%)",
         }}
       />
     </>

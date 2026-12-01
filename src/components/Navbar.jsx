@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import OverlayMenu from "./OverlayMenu";
-import { FiMenu, FiVolume2, FiVolumeX } from "react-icons/fi";
+import { FiMenu, FiVolume2, FiVolumeX, FiZap } from "react-icons/fi";
 import { motion } from "framer-motion";
 import Logo from "../assets/LOGO.png";
 import { toggleSound, playUiSound } from "../utils/sound";
+import { getDoomsdayTimeLeft } from "./DoomsdayProtocol";
 
 const NAV_LINKS = [
   { name: "About", href: "#about" },
@@ -14,11 +15,16 @@ const NAV_LINKS = [
   { name: "Contact", href: "#contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({
+  doomsdayMode = false,
+  onOpenDoomsday,
+  onToggleDoomsday,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [activeSection, setActiveSection] = useState("home");
   const [soundOn, setSoundOn] = useState(false);
+  const daysLeft = getDoomsdayTimeLeft().days;
   const lastScrollY = useRef(0);
   const timerId = useRef(null);
 
@@ -85,7 +91,7 @@ export default function Navbar() {
           visible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0 pointer-events-none"
         }`}
       >
-        <div className="w-full max-w-5xl mx-auto flex items-center justify-between px-4 sm:px-5 py-2 rounded-full bg-zinc-950/80 backdrop-blur-xl border border-white/[0.08] shadow-2xl">
+        <div className="w-full max-w-5xl mx-auto flex items-center justify-between px-4 sm:px-5 py-2 rounded-full theme-nav backdrop-blur-xl border shadow-2xl">
           <a
             href="#home"
             onClick={() => playUiSound("click")}
@@ -96,7 +102,7 @@ export default function Navbar() {
               <img src={Logo} alt="Logo" className="w-full h-full object-cover rounded-full bg-black" />
             </div>
             <span className="text-base font-semibold tracking-tight text-zinc-100 group-hover:text-white transition-colors">
-              Souvik<span className="text-sky-400">.</span>
+              Souvik<span className="theme-accent">.</span>
             </span>
           </a>
 
@@ -130,6 +136,44 @@ export default function Navbar() {
 
           <div className="flex items-center space-x-2">
             <button
+              onClick={() => {
+                playUiSound("click");
+                onOpenDoomsday?.();
+              }}
+              title="Open Doomsday Protocol (Ctrl+Shift+D)"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-mono transition-colors cursor-pointer ${
+                doomsdayMode
+                  ? "bg-emerald-500/15 border-emerald-400/45 text-emerald-300"
+                  : "bg-white/[0.04] border-white/10 text-zinc-300 hover:border-emerald-400/40 hover:text-emerald-300"
+              }`}
+              data-cursor-text="Doomsday"
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  doomsdayMode ? "bg-emerald-400 animate-ping" : "bg-emerald-400"
+                }`}
+              />
+              <span>{daysLeft > 0 ? `T-${daysLeft}d` : "DOOM"}</span>
+            </button>
+
+            <button
+              onClick={() => {
+                playUiSound("toggle");
+                onToggleDoomsday?.();
+              }}
+              title={doomsdayMode ? "Switch to Studio UI Theme" : "Switch to Doomsday UI Theme"}
+              aria-label="Toggle UI Theme"
+              data-cursor-text="Theme"
+              className={`p-2 rounded-full border transition-all duration-200 text-xs flex items-center justify-center cursor-pointer ${
+                doomsdayMode
+                  ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-300"
+                  : "bg-white/[0.04] border-white/10 text-zinc-400 hover:text-emerald-300 hover:border-emerald-400/35"
+              }`}
+            >
+              <FiZap className="text-sm" />
+            </button>
+
+            <button
               onClick={handleSoundToggle}
               title={soundOn ? "Mute interactive audio" : "Enable interactive audio"}
               aria-label="Toggle UI Sound"
@@ -145,7 +189,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => playUiSound("click")}
-              className="hidden lg:inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-950 bg-zinc-100 hover:bg-white transition-colors"
+              className="hidden lg:inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-medium theme-btn-primary"
             >
               Reach Out
             </a>

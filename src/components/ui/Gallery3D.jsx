@@ -16,7 +16,7 @@ import { playUiSound } from "../../utils/sound";
 /**
  * Interactive 3D perspective project gallery supporting drag, arrows, and tilt + pixel hover.
  */
-export default function Gallery3D({ projects }) {
+export default function Gallery3D({ projects, doomsdayMode = false }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const dragStartX = useRef(null);
 
@@ -180,7 +180,11 @@ export default function Gallery3D({ projects }) {
               onClick={() => goTo(idx)}
               aria-label={`Select ${p.title}`}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === safeIndex ? "w-7 bg-zinc-100" : "w-1.5 bg-zinc-700 hover:bg-zinc-500"
+                idx === safeIndex
+                  ? doomsdayMode
+                    ? "w-7 bg-emerald-400"
+                    : "w-7 bg-zinc-100"
+                  : "w-1.5 bg-zinc-700 hover:bg-zinc-500"
               }`}
             />
           ))}
@@ -195,7 +199,7 @@ export default function Gallery3D({ projects }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.3 }}
-          className="rounded-2xl bg-zinc-900/55 border border-white/[0.08] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+          className="rounded-2xl theme-surface border p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
         >
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center gap-2">

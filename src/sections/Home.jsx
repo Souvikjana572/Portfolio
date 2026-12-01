@@ -25,15 +25,23 @@ const highlights = [
   { value: "Rank #2", label: "GFG Institute" },
 ];
 
-const Home = React.forwardRef(({ introDone }, ref) => {
+const Home = React.forwardRef(({ introDone, doomsdayMode = false }, ref) => {
   const roles = useMemo(
-    () => [
-      "Software Engineer",
-      "Full Stack Developer",
-      "Competitive Programmer",
-      "Distributed Systems",
-    ],
-    []
+    () =>
+      doomsdayMode
+        ? [
+            "Software Engineer",
+            "Multiverse Systems Architect",
+            "Full Stack Developer",
+            "Competitive Programmer",
+          ]
+        : [
+            "Software Engineer",
+            "Full Stack Developer",
+            "Competitive Programmer",
+            "Distributed Systems",
+          ],
+    [doomsdayMode]
   );
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
@@ -112,7 +120,9 @@ const Home = React.forwardRef(({ introDone }, ref) => {
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
-          background: `radial-gradient(560px circle at ${mousePos.x}px ${mousePos.y}px, rgba(56, 189, 248, 0.08), transparent 75%)`,
+          background: `radial-gradient(560px circle at ${mousePos.x}px ${mousePos.y}px, ${
+            doomsdayMode ? "rgba(16, 185, 129, 0.12)" : "rgba(56, 189, 248, 0.08)"
+          }, transparent 75%)`,
         }}
       />
 
@@ -124,17 +134,17 @@ const Home = React.forwardRef(({ introDone }, ref) => {
         >
           {/* Minimal status line */}
           <div className="hero-anime-item flex justify-center lg:justify-start mb-5">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-white/10 text-xs font-mono text-zinc-300">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-surface border text-xs font-mono text-zinc-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Programmer / Analyst @ Amazon
+              {doomsdayMode ? "Latverian Protocol // Amazon SWE" : "Programmer / Analyst @ Amazon"}
             </span>
           </div>
 
           {/* Typing role line */}
-          <div className="hero-anime-item mb-3 text-base sm:text-xl font-mono text-sky-400 flex items-center justify-center lg:justify-start gap-2">
+          <div className="hero-anime-item mb-3 text-base sm:text-xl font-mono theme-accent flex items-center justify-center lg:justify-start gap-2">
             <span className="text-zinc-600">&gt;</span>
             <span>{roles[index].substring(0, subIndex)}</span>
-            <span className="inline-block w-1.5 h-4 bg-sky-400 animate-pulse" />
+            <span className="inline-block w-1.5 h-4 bg-[var(--accent)] animate-pulse" />
           </div>
 
           {/* Main Name Heading */}
@@ -144,8 +154,17 @@ const Home = React.forwardRef(({ introDone }, ref) => {
 
           {/* Concise Bio */}
           <p className="hero-anime-item mt-5 text-base sm:text-lg text-zinc-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Building multi-region cloud logistics services at{" "}
-            <span className="text-zinc-100 font-medium">Amazon</span>, full-stack web products, and high-throughput distributed systems.
+            {doomsdayMode ? (
+              <>
+                Architecting multi-region cloud logistics at{" "}
+                <span className="text-zinc-100 font-medium">Amazon</span>, full-stack web products, and fault-tolerant distributed systems built for Doomsday scale.
+              </>
+            ) : (
+              <>
+                Building multi-region cloud logistics services at{" "}
+                <span className="text-zinc-100 font-medium">Amazon</span>, full-stack web products, and high-throughput distributed systems.
+              </>
+            )}
           </p>
 
           {/* Clean 4-Metric Bento Strip */}
@@ -153,7 +172,7 @@ const Home = React.forwardRef(({ introDone }, ref) => {
             {highlights.map((h) => (
               <div
                 key={h.label}
-                className="hero-metric-card p-3.5 rounded-xl bg-zinc-900/60 border border-white/[0.08] text-left hover:border-white/20 transition-colors"
+                className="hero-metric-card p-3.5 rounded-xl theme-surface border text-left hover:border-[var(--border-hover)] transition-colors"
               >
                 <div className="text-lg sm:text-xl font-bold text-white tracking-tight">
                   {h.value}
@@ -173,7 +192,7 @@ const Home = React.forwardRef(({ introDone }, ref) => {
               className="px-6 py-3"
               cursorText="Projects"
             >
-              <span>View Projects</span>
+              <span>{doomsdayMode ? "Inspect Artifacts" : "View Projects"}</span>
               <FaArrowRight className="text-xs group-hover:translate-x-0.5 transition-transform" />
             </CoconutButton>
 
@@ -186,7 +205,7 @@ const Home = React.forwardRef(({ introDone }, ref) => {
               cursorText="Resume"
             >
               <FaFilePdf className="text-zinc-400 text-sm" />
-              <span>Resume</span>
+              <span>{doomsdayMode ? "Dossier (PDF)" : "Resume"}</span>
             </CoconutButton>
           </div>
 
@@ -206,7 +225,7 @@ const Home = React.forwardRef(({ introDone }, ref) => {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.96 }}
                   data-cursor-text={item.label}
-                  className="p-2.5 rounded-xl bg-zinc-900/60 border border-white/[0.08] text-zinc-400 hover:text-white hover:border-white/20 text-base transition-colors"
+                  className="p-2.5 rounded-xl theme-surface border text-zinc-400 hover:text-white hover:border-[var(--border-hover)] text-base transition-colors"
                 >
                   <SocialIcon />
                 </motion.a>
@@ -223,9 +242,11 @@ const Home = React.forwardRef(({ introDone }, ref) => {
           transition={{ delay: 0.35, duration: 0.8, ease: "easeOut" }}
         >
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none w-[360px] h-[360px] rounded-full opacity-25 blur-[90px]"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none w-[360px] h-[360px] rounded-full opacity-25 blur-[90px] transition-all duration-500"
             style={{
-              background: "radial-gradient(circle, rgba(56,189,248,0.5) 0%, transparent 70%)",
+              background: doomsdayMode
+                ? "radial-gradient(circle, rgba(16,185,129,0.6) 0%, transparent 70%)"
+                : "radial-gradient(circle, rgba(56,189,248,0.5) 0%, transparent 70%)",
             }}
           />
           <div className="relative w-full h-full flex items-center justify-center">
