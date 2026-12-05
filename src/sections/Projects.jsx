@@ -11,10 +11,12 @@ import img1 from "../assets/SOLIX.png";
 import img2 from "../assets/StudentMS.png";
 import img3 from "../assets/chess1.png";
 import img4 from "../assets/Lagao.png";
+import img5 from "../assets/QuickGames.png";
 import photo1 from "../assets/solixMobile.png";
 import photo2 from "../assets/studentms1.png";
 import photo3 from "../assets/CHESS.png";
 import photo4 from "../assets/lagaoMobile.png";
+import photo5 from "../assets/quickGamesMobile.png";
 
 const useIsMobile = (query = "(max-width: 768px)") => {
   const [isMobile, setIsMobile] = useState(
@@ -280,6 +282,24 @@ export default function Projects({ doomsdayMode = false }) {
           "FEN validation and automated checkmate detection",
         ],
         status: "Open Source",
+      },
+      {
+        id: "quickgames",
+        category: "realtime",
+        title: "QuickGames - BINGO, Tic-Tac-Toe & Ludo",
+        tagline: "Real-time P2P multiplayer & AI game hub",
+        live: "https://bingo-game-drab.vercel.app/",
+        image: isMobile ? photo5 : img5,
+        color: "#6366f1",
+        description:
+          "Interactive multiplayer game hub featuring 5×5 BINGO, 3×3 Tic-Tac-Toe, and Ludo. Supports live 2-player online rooms via shareable codes and solo matches against adjustable AI.",
+        techList: ["React", "PeerJS", "WebRTC", "Tailwind CSS", "Lucide Icons", "Web Audio API"],
+        highlights: [
+          "5×5 BINGO, 3×3 Tic-Tac-Toe, and Ludo in one responsive hub",
+          "Live 2-player online matches via room codes & invite links",
+          "Adjustable Easy/Medium/Hard AI & synthesized Web Audio SFX",
+        ],
+        status: "Live Game",
       },
     ],
     [isMobile]
