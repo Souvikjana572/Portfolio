@@ -79,7 +79,7 @@ const SKILLS_DATA = [
 ];
 
 export default function Skills({ doomsdayMode = false }) {
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeTab, setActiveTab] = useState("languages");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSkill, setSelectedSkill] = useState(null);
   const [showChart, setShowChart] = useState(false);
